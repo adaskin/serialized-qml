@@ -23,7 +23,7 @@
     maxbibnames=5,
     minbibnames=1,
     eprint=true,
-    doi=true,
+    doi=true,backend=biber
 ]{biblatex}
 \addbibresource{main.bib}
 \appto{\bibsetup}{\emergencystretch=1em}
@@ -295,7 +295,7 @@ The hardware cost also grows with the input. With 49 patches and $L=4$ the coher
 
 The serialized circuit separates two resources that are usually tied together in QML models, the number of qubits and the number of parameters, and it makes comparisons with classical models of the same size straightforward. The most direct next steps are trained models with more memory qubits, re-uploading of the features, a choice of the feature order, and the serialized circuit under the protocol of Bowles et al. Beyond these, boosted ensembles of small circuits, wider readouts for tasks with many classes, and runs on hardware with mid-circuit measurement, where the measured variant needs only seven qubits and the coherence time of a single patch, would test how far the approach carries.
 
-%\input{method}
+%\input{method} 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
 % Methods section. Included from main.tex with \input{method}.
 % Numbers: the MNIST grid (96 runs) and the twelve further datasets (reports/bench.md); figures and generated tables by

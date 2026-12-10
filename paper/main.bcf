@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bcf:controlfile version="3.11" bltxversion="3.21" xmlns:bcf="https://sourceforge.net/projects/biblatex">
+<bcf:controlfile version="3.11" bltxversion="3.22a" xmlns:bcf="https://sourceforge.net/projects/biblatex">
   <!-- BIBER OPTIONS -->
   <bcf:options component="biber" type="global">
     <bcf:option type="singlevalued">
@@ -96,7 +96,7 @@
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxbibnames</bcf:key>
-      <bcf:value>3</bcf:value>
+      <bcf:value>5</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxcitenames</bcf:key>
@@ -104,7 +104,7 @@
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxsortnames</bcf:key>
-      <bcf:value>3</bcf:value>
+      <bcf:value>5</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxitems</bcf:key>
@@ -331,7 +331,7 @@
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxbibnames</bcf:key>
-      <bcf:value>3</bcf:value>
+      <bcf:value>5</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxcitenames</bcf:key>
@@ -339,7 +339,7 @@
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxsortnames</bcf:key>
-      <bcf:value>3</bcf:value>
+      <bcf:value>5</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxitems</bcf:key>
@@ -2385,9 +2385,9 @@
     <bcf:citekey order="5" intorder="1">sim2019expressibility</bcf:citekey>
     <bcf:citekey order="5" intorder="2">abbas2021power</bcf:citekey>
     <bcf:citekey order="5" intorder="3">caro2022generalization</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">biamonte2017qml</bcf:citekey>
-    <bcf:citekey order="7" intorder="1">schuld2019qmlhilbert</bcf:citekey>
-    <bcf:citekey order="7" intorder="2">schuld2021effect</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">schuld2019qmlhilbert</bcf:citekey>
+    <bcf:citekey order="6" intorder="2">schuld2021effect</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">biamonte2017qml</bcf:citekey>
     <bcf:citekey order="8" intorder="1">plesch2011state</bcf:citekey>
     <bcf:citekey order="9" intorder="1">ortizmarrero2021entanglementbp</bcf:citekey>
     <bcf:citekey order="9" intorder="2">holmes2022connecting</bcf:citekey>
@@ -2397,11 +2397,10 @@
     <bcf:citekey order="12" intorder="1">bowles2024better</bcf:citekey>
     <bcf:citekey order="13" intorder="1">mcclean2018barren</bcf:citekey>
     <bcf:citekey order="13" intorder="2">wang2020noise</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">schuld2021effect</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">daskin2018simple</bcf:citekey>
-    <bcf:citekey order="15" intorder="2">schuld2021mlqc</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">mcclean2018barren</bcf:citekey>
-    <bcf:citekey order="16" intorder="2">holmes2022connecting</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">ghisoni2026medical</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">bokhan2022multiclass</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">daskin2018simple</bcf:citekey>
+    <bcf:citekey order="16" intorder="2">schuld2021mlqc</bcf:citekey>
     <bcf:citekey order="17" intorder="1">mcclean2018barren</bcf:citekey>
     <bcf:citekey order="17" intorder="2">cerezo2021vqa</bcf:citekey>
     <bcf:citekey order="18" intorder="1">cerezo2021costbp</bcf:citekey>
@@ -2411,15 +2410,15 @@
     <bcf:citekey order="19" intorder="1">cerezo2021costbp</bcf:citekey>
     <bcf:citekey order="20" intorder="1">grant2019initialization</bcf:citekey>
     <bcf:citekey order="21" intorder="1">cerezo2025simulability</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">schuld2021effect</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">bausch2020recurrentqnn</bcf:citekey>
-    <bcf:citekey order="23" intorder="2">li2023qrnn</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">siemaszko2023rapidqrnn</bcf:citekey>
-    <bcf:citekey order="25" intorder="1">chen2022qlstm</bcf:citekey>
-    <bcf:citekey order="26" intorder="1">cerezo2021vqa</bcf:citekey>
-    <bcf:citekey order="26" intorder="2">mcclean2018barren</bcf:citekey>
-    <bcf:citekey order="27" intorder="1">perezsalinas2020reuploading</bcf:citekey>
-    <bcf:citekey order="27" intorder="2">perezsalinas2021onequbit</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">bausch2020recurrentqnn</bcf:citekey>
+    <bcf:citekey order="22" intorder="2">li2023qrnn</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">siemaszko2023rapidqrnn</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">chen2022qlstm</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">cerezo2021vqa</bcf:citekey>
+    <bcf:citekey order="25" intorder="2">mcclean2018barren</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">perezsalinas2020reuploading</bcf:citekey>
+    <bcf:citekey order="26" intorder="2">perezsalinas2021onequbit</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">periyasamy2022incremental</bcf:citekey>
     <bcf:citekey order="28" intorder="1">huggins2019tensor</bcf:citekey>
     <bcf:citekey order="29" intorder="1">schon2005sequential</bcf:citekey>
     <bcf:citekey order="29" intorder="2">decross2023qubitreuse</bcf:citekey>
@@ -2448,38 +2447,41 @@
     <bcf:citekey order="46" intorder="1">perezsalinas2020reuploading</bcf:citekey>
     <bcf:citekey order="47" intorder="1">wang2020noise</bcf:citekey>
     <bcf:citekey order="48" intorder="1">lecun1998mnist</bcf:citekey>
-    <bcf:citekey order="49" intorder="1">uci</bcf:citekey>
-    <bcf:citekey order="50" intorder="1">xiao2017fashion</bcf:citekey>
-    <bcf:citekey order="51" intorder="1">clanuwat2018kmnist</bcf:citekey>
-    <bcf:citekey order="52" intorder="1">yang2023medmnist</bcf:citekey>
-    <bcf:citekey order="53" intorder="1">acevedo2020blood</bcf:citekey>
-    <bcf:citekey order="53" intorder="2">kermany2018pneumonia</bcf:citekey>
-    <bcf:citekey order="54" intorder="1">friedman2001boosting</bcf:citekey>
-    <bcf:citekey order="55" intorder="1">pedregosa2011sklearn</bcf:citekey>
-    <bcf:citekey order="56" intorder="1">kingma2014adam</bcf:citekey>
-    <bcf:citekey order="57" intorder="1">bergholm2018pennylane</bcf:citekey>
-    <bcf:citekey order="58" intorder="1">paszke2019pytorch</bcf:citekey>
-    <bcf:citekey order="59" intorder="1">lecun1998mnist</bcf:citekey>
-    <bcf:citekey order="60" intorder="1">xiao2017fashion</bcf:citekey>
-    <bcf:citekey order="61" intorder="1">clanuwat2018kmnist</bcf:citekey>
-    <bcf:citekey order="62" intorder="1">yang2023medmnist</bcf:citekey>
-    <bcf:citekey order="63" intorder="1">uci</bcf:citekey>
-    <bcf:citekey order="64" intorder="1">uci_waveform</bcf:citekey>
-    <bcf:citekey order="65" intorder="1">freire2009wall</bcf:citekey>
-    <bcf:citekey order="66" intorder="1">uci_covertype</bcf:citekey>
-    <bcf:citekey order="66" intorder="2">blackard1999covertype</bcf:citekey>
-    <bcf:citekey order="67" intorder="1">frey1991letter</bcf:citekey>
-    <bcf:citekey order="68" intorder="1">uci_spambase</bcf:citekey>
-    <bcf:citekey order="69" intorder="1">yeh2009credit</bcf:citekey>
-    <bcf:citekey order="70" intorder="1">uci_landsat</bcf:citekey>
-    <bcf:citekey order="70" intorder="2">king1995statlog</bcf:citekey>
-    <bcf:citekey order="71" intorder="1">koklu2020drybean</bcf:citekey>
-    <bcf:citekey order="72" intorder="1">xiao2017fashion</bcf:citekey>
-    <bcf:citekey order="73" intorder="1">yang2023medmnist</bcf:citekey>
-    <bcf:citekey order="73" intorder="2">acevedo2020blood</bcf:citekey>
-    <bcf:citekey order="74" intorder="1">yang2023medmnist</bcf:citekey>
-    <bcf:citekey order="74" intorder="2">kermany2018pneumonia</bcf:citekey>
-    <bcf:citekey order="75" intorder="1">clanuwat2018kmnist</bcf:citekey>
+    <bcf:citekey order="49" intorder="1">mcclean2018barren</bcf:citekey>
+    <bcf:citekey order="49" intorder="2">cerezo2021costbp</bcf:citekey>
+    <bcf:citekey order="50" intorder="1">bowles2024better</bcf:citekey>
+    <bcf:citekey order="51" intorder="1">uci</bcf:citekey>
+    <bcf:citekey order="52" intorder="1">xiao2017fashion</bcf:citekey>
+    <bcf:citekey order="53" intorder="1">clanuwat2018kmnist</bcf:citekey>
+    <bcf:citekey order="54" intorder="1">yang2023medmnist</bcf:citekey>
+    <bcf:citekey order="55" intorder="1">acevedo2020blood</bcf:citekey>
+    <bcf:citekey order="55" intorder="2">kermany2018pneumonia</bcf:citekey>
+    <bcf:citekey order="56" intorder="1">friedman2001boosting</bcf:citekey>
+    <bcf:citekey order="57" intorder="1">pedregosa2011sklearn</bcf:citekey>
+    <bcf:citekey order="58" intorder="1">kingma2014adam</bcf:citekey>
+    <bcf:citekey order="59" intorder="1">bergholm2018pennylane</bcf:citekey>
+    <bcf:citekey order="60" intorder="1">paszke2019pytorch</bcf:citekey>
+    <bcf:citekey order="61" intorder="1">lecun1998mnist</bcf:citekey>
+    <bcf:citekey order="62" intorder="1">xiao2017fashion</bcf:citekey>
+    <bcf:citekey order="63" intorder="1">clanuwat2018kmnist</bcf:citekey>
+    <bcf:citekey order="64" intorder="1">yang2023medmnist</bcf:citekey>
+    <bcf:citekey order="65" intorder="1">uci</bcf:citekey>
+    <bcf:citekey order="66" intorder="1">uci_waveform</bcf:citekey>
+    <bcf:citekey order="67" intorder="1">freire2009wall</bcf:citekey>
+    <bcf:citekey order="68" intorder="1">uci_covertype</bcf:citekey>
+    <bcf:citekey order="68" intorder="2">blackard1999covertype</bcf:citekey>
+    <bcf:citekey order="69" intorder="1">frey1991letter</bcf:citekey>
+    <bcf:citekey order="70" intorder="1">uci_spambase</bcf:citekey>
+    <bcf:citekey order="71" intorder="1">yeh2009credit</bcf:citekey>
+    <bcf:citekey order="72" intorder="1">uci_landsat</bcf:citekey>
+    <bcf:citekey order="72" intorder="2">king1995statlog</bcf:citekey>
+    <bcf:citekey order="73" intorder="1">koklu2020drybean</bcf:citekey>
+    <bcf:citekey order="74" intorder="1">xiao2017fashion</bcf:citekey>
+    <bcf:citekey order="75" intorder="1">yang2023medmnist</bcf:citekey>
+    <bcf:citekey order="75" intorder="2">acevedo2020blood</bcf:citekey>
+    <bcf:citekey order="76" intorder="1">yang2023medmnist</bcf:citekey>
+    <bcf:citekey order="76" intorder="2">kermany2018pneumonia</bcf:citekey>
+    <bcf:citekey order="77" intorder="1">clanuwat2018kmnist</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

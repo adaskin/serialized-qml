@@ -265,8 +265,8 @@
       \strng{namehash}{78f945f62a9a0d68e82b1c6b7a9e6050}
       \strng{fullhash}{b331929d98c2f14c09f0ffb1fc66acd0}
       \strng{fullhashraw}{b331929d98c2f14c09f0ffb1fc66acd0}
-      \strng{bibnamehash}{78f945f62a9a0d68e82b1c6b7a9e6050}
-      \strng{authorbibnamehash}{78f945f62a9a0d68e82b1c6b7a9e6050}
+      \strng{bibnamehash}{b331929d98c2f14c09f0ffb1fc66acd0}
+      \strng{authorbibnamehash}{b331929d98c2f14c09f0ffb1fc66acd0}
       \strng{authornamehash}{78f945f62a9a0d68e82b1c6b7a9e6050}
       \strng{authorfullhash}{b331929d98c2f14c09f0ffb1fc66acd0}
       \strng{authorfullhashraw}{b331929d98c2f14c09f0ffb1fc66acd0}
@@ -311,8 +311,8 @@
       \strng{namehash}{174d124a8cd3fb18c916be5f0deec227}
       \strng{fullhash}{6b3f177d75021f2f2ef675096a635dae}
       \strng{fullhashraw}{6b3f177d75021f2f2ef675096a635dae}
-      \strng{bibnamehash}{174d124a8cd3fb18c916be5f0deec227}
-      \strng{authorbibnamehash}{174d124a8cd3fb18c916be5f0deec227}
+      \strng{bibnamehash}{6b3f177d75021f2f2ef675096a635dae}
+      \strng{authorbibnamehash}{6b3f177d75021f2f2ef675096a635dae}
       \strng{authornamehash}{174d124a8cd3fb18c916be5f0deec227}
       \strng{authorfullhash}{6b3f177d75021f2f2ef675096a635dae}
       \strng{authorfullhashraw}{6b3f177d75021f2f2ef675096a635dae}
@@ -357,8 +357,8 @@
       \strng{namehash}{3fba0c64ae4f28d2cb99d46941f94b8b}
       \strng{fullhash}{d78ad67f0ca4aba6a9f451d96fdb07ee}
       \strng{fullhashraw}{d78ad67f0ca4aba6a9f451d96fdb07ee}
-      \strng{bibnamehash}{3fba0c64ae4f28d2cb99d46941f94b8b}
-      \strng{authorbibnamehash}{3fba0c64ae4f28d2cb99d46941f94b8b}
+      \strng{bibnamehash}{d78ad67f0ca4aba6a9f451d96fdb07ee}
+      \strng{authorbibnamehash}{d78ad67f0ca4aba6a9f451d96fdb07ee}
       \strng{authornamehash}{3fba0c64ae4f28d2cb99d46941f94b8b}
       \strng{authorfullhash}{d78ad67f0ca4aba6a9f451d96fdb07ee}
       \strng{authorfullhashraw}{d78ad67f0ca4aba6a9f451d96fdb07ee}
@@ -511,8 +511,8 @@
       \strng{namehash}{1f0e1642444b147c90d08ec3520ed8e4}
       \strng{fullhash}{69448c864e083183294335c565c5b6d4}
       \strng{fullhashraw}{69448c864e083183294335c565c5b6d4}
-      \strng{bibnamehash}{1f0e1642444b147c90d08ec3520ed8e4}
-      \strng{authorbibnamehash}{1f0e1642444b147c90d08ec3520ed8e4}
+      \strng{bibnamehash}{69448c864e083183294335c565c5b6d4}
+      \strng{authorbibnamehash}{69448c864e083183294335c565c5b6d4}
       \strng{authornamehash}{1f0e1642444b147c90d08ec3520ed8e4}
       \strng{authorfullhash}{69448c864e083183294335c565c5b6d4}
       \strng{authorfullhashraw}{69448c864e083183294335c565c5b6d4}
@@ -689,74 +689,6 @@
       \verb 10.1038/s41467-022-32550-3
       \endverb
     \endentry
-    \entry{biamonte2017qml}{article}{}{}
-      \name{author}{6}{}{%
-        {{hash=392818d7b034b0b53362804f322ab7a5}{%
-           family={Biamonte},
-           familyi={B\bibinitperiod},
-           given={Jacob},
-           giveni={J\bibinitperiod}}}%
-        {{hash=f5a146c5713dd2c5d0bae5d5b944d722}{%
-           family={Wittek},
-           familyi={W\bibinitperiod},
-           given={Peter},
-           giveni={P\bibinitperiod}}}%
-        {{hash=b7f7b29051f4774bb6f5496c8bde3137}{%
-           family={Pancotti},
-           familyi={P\bibinitperiod},
-           given={Nicola},
-           giveni={N\bibinitperiod}}}%
-        {{hash=a16ddc4e1334ba284e93d2d9662ed1c3}{%
-           family={Rebentrost},
-           familyi={R\bibinitperiod},
-           given={Patrick},
-           giveni={P\bibinitperiod}}}%
-        {{hash=9906b78ec80183f9ac5008ae54ce7088}{%
-           family={Wiebe},
-           familyi={W\bibinitperiod},
-           given={Nathan},
-           giveni={N\bibinitperiod}}}%
-        {{hash=501c0933970931f080455b29b43e560d}{%
-           family={Lloyd},
-           familyi={L\bibinitperiod},
-           given={Seth},
-           giveni={S\bibinitperiod}}}%
-      }
-      \list{publisher}{2}{%
-        {Springer Science}%
-        {Business Media LLC}%
-      }
-      \strng{namehash}{de65f18da53209f6400cff1efb92e03a}
-      \strng{fullhash}{031ed5130f34284243a48743ae52d3e4}
-      \strng{fullhashraw}{031ed5130f34284243a48743ae52d3e4}
-      \strng{bibnamehash}{de65f18da53209f6400cff1efb92e03a}
-      \strng{authorbibnamehash}{de65f18da53209f6400cff1efb92e03a}
-      \strng{authornamehash}{de65f18da53209f6400cff1efb92e03a}
-      \strng{authorfullhash}{031ed5130f34284243a48743ae52d3e4}
-      \strng{authorfullhashraw}{031ed5130f34284243a48743ae52d3e4}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{issn}{1476-4687}
-      \field{journaltitle}{Nature}
-      \field{month}{9}
-      \field{number}{7671}
-      \field{title}{Quantum machine learning}
-      \field{volume}{549}
-      \field{year}{2017}
-      \field{pages}{195\bibrangedash 202}
-      \range{pages}{8}
-      \verb{doi}
-      \verb 10.1038/nature23474
-      \endverb
-      \verb{urlraw}
-      \verb http://dx.doi.org/10.1038/nature23474
-      \endverb
-      \verb{url}
-      \verb http://dx.doi.org/10.1038/nature23474
-      \endverb
-    \endentry
     \entry{schuld2019qmlhilbert}{article}{}{}
       \name{author}{2}{}{%
         {{hash=566bc76219b4c730f8c2d46f5dcc455a}{%
@@ -781,8 +713,8 @@
       \strng{authornamehash}{ff343d1e3f742f27f3ce39302239864a}
       \strng{authorfullhash}{ff343d1e3f742f27f3ce39302239864a}
       \strng{authorfullhashraw}{ff343d1e3f742f27f3ce39302239864a}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issn}{1079-7114}
@@ -831,8 +763,8 @@
       \strng{authornamehash}{a2e18e1080802841bd8a8642a18b251b}
       \strng{authorfullhash}{a2e18e1080802841bd8a8642a18b251b}
       \strng{authorfullhashraw}{a2e18e1080802841bd8a8642a18b251b}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issn}{2469-9934}
@@ -850,6 +782,74 @@
       \endverb
       \verb{url}
       \verb http://dx.doi.org/10.1103/physreva.103.032430
+      \endverb
+    \endentry
+    \entry{biamonte2017qml}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=392818d7b034b0b53362804f322ab7a5}{%
+           family={Biamonte},
+           familyi={B\bibinitperiod},
+           given={Jacob},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f5a146c5713dd2c5d0bae5d5b944d722}{%
+           family={Wittek},
+           familyi={W\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod}}}%
+        {{hash=b7f7b29051f4774bb6f5496c8bde3137}{%
+           family={Pancotti},
+           familyi={P\bibinitperiod},
+           given={Nicola},
+           giveni={N\bibinitperiod}}}%
+        {{hash=a16ddc4e1334ba284e93d2d9662ed1c3}{%
+           family={Rebentrost},
+           familyi={R\bibinitperiod},
+           given={Patrick},
+           giveni={P\bibinitperiod}}}%
+        {{hash=9906b78ec80183f9ac5008ae54ce7088}{%
+           family={Wiebe},
+           familyi={W\bibinitperiod},
+           given={Nathan},
+           giveni={N\bibinitperiod}}}%
+        {{hash=501c0933970931f080455b29b43e560d}{%
+           family={Lloyd},
+           familyi={L\bibinitperiod},
+           given={Seth},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Springer Science}%
+        {Business Media LLC}%
+      }
+      \strng{namehash}{de65f18da53209f6400cff1efb92e03a}
+      \strng{fullhash}{031ed5130f34284243a48743ae52d3e4}
+      \strng{fullhashraw}{031ed5130f34284243a48743ae52d3e4}
+      \strng{bibnamehash}{de65f18da53209f6400cff1efb92e03a}
+      \strng{authorbibnamehash}{de65f18da53209f6400cff1efb92e03a}
+      \strng{authornamehash}{de65f18da53209f6400cff1efb92e03a}
+      \strng{authorfullhash}{031ed5130f34284243a48743ae52d3e4}
+      \strng{authorfullhashraw}{031ed5130f34284243a48743ae52d3e4}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1476-4687}
+      \field{journaltitle}{Nature}
+      \field{month}{9}
+      \field{number}{7671}
+      \field{title}{Quantum machine learning}
+      \field{volume}{549}
+      \field{year}{2017}
+      \field{pages}{195\bibrangedash 202}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1038/nature23474
+      \endverb
+      \verb{urlraw}
+      \verb http://dx.doi.org/10.1038/nature23474
+      \endverb
+      \verb{url}
+      \verb http://dx.doi.org/10.1038/nature23474
       \endverb
     \endentry
     \entry{plesch2011state}{article}{}{}
@@ -958,8 +958,8 @@
       \strng{namehash}{a97de43580267597716d36e4c3e091a4}
       \strng{fullhash}{a49c2b37d818ad6e191294b15ceb7654}
       \strng{fullhashraw}{a49c2b37d818ad6e191294b15ceb7654}
-      \strng{bibnamehash}{a97de43580267597716d36e4c3e091a4}
-      \strng{authorbibnamehash}{a97de43580267597716d36e4c3e091a4}
+      \strng{bibnamehash}{a49c2b37d818ad6e191294b15ceb7654}
+      \strng{authorbibnamehash}{a49c2b37d818ad6e191294b15ceb7654}
       \strng{authornamehash}{a97de43580267597716d36e4c3e091a4}
       \strng{authorfullhash}{a49c2b37d818ad6e191294b15ceb7654}
       \strng{authorfullhashraw}{a49c2b37d818ad6e191294b15ceb7654}
@@ -1200,8 +1200,8 @@
       \strng{namehash}{836c04a8ead66d709fbf0afad5433010}
       \strng{fullhash}{c126993002e7862bf539c09f21d34637}
       \strng{fullhashraw}{c126993002e7862bf539c09f21d34637}
-      \strng{bibnamehash}{836c04a8ead66d709fbf0afad5433010}
-      \strng{authorbibnamehash}{836c04a8ead66d709fbf0afad5433010}
+      \strng{bibnamehash}{c126993002e7862bf539c09f21d34637}
+      \strng{authorbibnamehash}{c126993002e7862bf539c09f21d34637}
       \strng{authornamehash}{836c04a8ead66d709fbf0afad5433010}
       \strng{authorfullhash}{c126993002e7862bf539c09f21d34637}
       \strng{authorfullhashraw}{c126993002e7862bf539c09f21d34637}
@@ -1297,6 +1297,96 @@
       \endverb
       \verb{url}
       \verb http://dx.doi.org/10.1038/s41467-021-27045-6
+      \endverb
+    \endentry
+    \entry{ghisoni2026medical}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=5d2725da4338a227ebe2e30c4f5b9084}{%
+           family={Ghisoni},
+           familyi={G\bibinitperiod},
+           given={Francesco},
+           giveni={F\bibinitperiod}}}%
+        {{hash=e1f78b855ef0771d7ec5c810b591d123}{%
+           family={Borrotti},
+           familyi={B\bibinitperiod},
+           given={Matteo},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d45222b13a69573d13adbded0882631b}{%
+           family={Mariani},
+           familyi={M\bibinitperiod},
+           given={Paolo},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{706a1646a30ffa3c684b8b3c9f058e4f}
+      \strng{fullhash}{706a1646a30ffa3c684b8b3c9f058e4f}
+      \strng{fullhashraw}{706a1646a30ffa3c684b8b3c9f058e4f}
+      \strng{bibnamehash}{706a1646a30ffa3c684b8b3c9f058e4f}
+      \strng{authorbibnamehash}{706a1646a30ffa3c684b8b3c9f058e4f}
+      \strng{authornamehash}{706a1646a30ffa3c684b8b3c9f058e4f}
+      \strng{authorfullhash}{706a1646a30ffa3c684b8b3c9f058e4f}
+      \strng{authorfullhashraw}{706a1646a30ffa3c684b8b3c9f058e4f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Scientific Reports}
+      \field{title}{A large scale statistical analysis of quantum and classical neural networks in the medical domain}
+      \field{volume}{16}
+      \field{year}{2026}
+      \field{pages}{3719}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1038/s41598-025-33825-7
+      \endverb
+    \endentry
+    \entry{bokhan2022multiclass}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=41e5b08568bbceeea3d45f678b6b758c}{%
+           family={Bokhan},
+           familyi={B\bibinitperiod},
+           given={Denis},
+           giveni={D\bibinitperiod}}}%
+        {{hash=5f3e50024721f0a140f6ccf06e94fa5e}{%
+           family={Mastiukova},
+           familyi={M\bibinitperiod},
+           given={Alena\bibnamedelima S.},
+           giveni={A\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=fc2bf778df9155eb8c7b83acb521e27a}{%
+           family={Boev},
+           familyi={B\bibinitperiod},
+           given={Aleksey\bibnamedelima S.},
+           giveni={A\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=c07ecd7f8e8d19161658a0336e658475}{%
+           family={Trubnikov},
+           familyi={T\bibinitperiod},
+           given={Dmitrii\bibnamedelima N.},
+           giveni={D\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=11c1da38b3de165901b928587fb3becc}{%
+           family={Fedorov},
+           familyi={F\bibinitperiod},
+           given={Aleksey\bibnamedelima K.},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \strng{namehash}{a9cf1e8e21812d8ba8644de76eacd5b5}
+      \strng{fullhash}{1ffda29533a84e8f9f308d662b0290d4}
+      \strng{fullhashraw}{1ffda29533a84e8f9f308d662b0290d4}
+      \strng{bibnamehash}{1ffda29533a84e8f9f308d662b0290d4}
+      \strng{authorbibnamehash}{1ffda29533a84e8f9f308d662b0290d4}
+      \strng{authornamehash}{a9cf1e8e21812d8ba8644de76eacd5b5}
+      \strng{authorfullhash}{1ffda29533a84e8f9f308d662b0290d4}
+      \strng{authorfullhashraw}{1ffda29533a84e8f9f308d662b0290d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Frontiers in Physics}
+      \field{title}{Multiclass classification using quantum convolutional neural networks with hybrid quantum-classical learning}
+      \field{volume}{10}
+      \field{year}{2022}
+      \field{pages}{1069985}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3389/fphy.2022.1069985
       \endverb
     \endentry
     \entry{daskin2018simple}{inproceedings}{}{}
@@ -1413,8 +1503,8 @@
       \strng{namehash}{9f3fe252c8e07ea798c5758094bc02cd}
       \strng{fullhash}{bd6f21fb9741927c4ba49efd1fd09f4e}
       \strng{fullhashraw}{bd6f21fb9741927c4ba49efd1fd09f4e}
-      \strng{bibnamehash}{9f3fe252c8e07ea798c5758094bc02cd}
-      \strng{authorbibnamehash}{9f3fe252c8e07ea798c5758094bc02cd}
+      \strng{bibnamehash}{bd6f21fb9741927c4ba49efd1fd09f4e}
+      \strng{authorbibnamehash}{bd6f21fb9741927c4ba49efd1fd09f4e}
       \strng{authornamehash}{9f3fe252c8e07ea798c5758094bc02cd}
       \strng{authorfullhash}{bd6f21fb9741927c4ba49efd1fd09f4e}
       \strng{authorfullhashraw}{bd6f21fb9741927c4ba49efd1fd09f4e}
@@ -1515,8 +1605,8 @@
       \strng{namehash}{05e40d60659c19fd2074b38b72e4b0a7}
       \strng{fullhash}{94c0a2107854bc5a961f54aaca368e51}
       \strng{fullhashraw}{94c0a2107854bc5a961f54aaca368e51}
-      \strng{bibnamehash}{05e40d60659c19fd2074b38b72e4b0a7}
-      \strng{authorbibnamehash}{05e40d60659c19fd2074b38b72e4b0a7}
+      \strng{bibnamehash}{94c0a2107854bc5a961f54aaca368e51}
+      \strng{authorbibnamehash}{94c0a2107854bc5a961f54aaca368e51}
       \strng{authornamehash}{05e40d60659c19fd2074b38b72e4b0a7}
       \strng{authorfullhash}{94c0a2107854bc5a961f54aaca368e51}
       \strng{authorfullhashraw}{94c0a2107854bc5a961f54aaca368e51}
@@ -1666,7 +1756,7 @@
       \strng{authornamehash}{1ec652491db06beba3928734411dd45f}
       \strng{authorfullhash}{1ec652491db06beba3928734411dd45f}
       \strng{authorfullhashraw}{1ec652491db06beba3928734411dd45f}
-      \strng{editorbibnamehash}{1bb757b97fffae621331dd700b5a7ca9}
+      \strng{editorbibnamehash}{01684a8bcecde64514068030e781dc4f}
       \strng{editornamehash}{1bb757b97fffae621331dd700b5a7ca9}
       \strng{editorfullhash}{01684a8bcecde64514068030e781dc4f}
       \strng{editorfullhashraw}{01684a8bcecde64514068030e781dc4f}
@@ -1798,8 +1888,8 @@
       \strng{namehash}{3bff0365b3b9f7fd27ce8aed458fbd7c}
       \strng{fullhash}{5ca17f16a98dafd558e5ac066fea7619}
       \strng{fullhashraw}{5ca17f16a98dafd558e5ac066fea7619}
-      \strng{bibnamehash}{3bff0365b3b9f7fd27ce8aed458fbd7c}
-      \strng{authorbibnamehash}{3bff0365b3b9f7fd27ce8aed458fbd7c}
+      \strng{bibnamehash}{5ca17f16a98dafd558e5ac066fea7619}
+      \strng{authorbibnamehash}{5ca17f16a98dafd558e5ac066fea7619}
       \strng{authornamehash}{3bff0365b3b9f7fd27ce8aed458fbd7c}
       \strng{authorfullhash}{5ca17f16a98dafd558e5ac066fea7619}
       \strng{authorfullhashraw}{5ca17f16a98dafd558e5ac066fea7619}
@@ -1894,8 +1984,8 @@
       \strng{namehash}{1f0e1642444b147c90d08ec3520ed8e4}
       \strng{fullhash}{70baf632813d80da297ae6c6ce590015}
       \strng{fullhashraw}{70baf632813d80da297ae6c6ce590015}
-      \strng{bibnamehash}{1f0e1642444b147c90d08ec3520ed8e4}
-      \strng{authorbibnamehash}{1f0e1642444b147c90d08ec3520ed8e4}
+      \strng{bibnamehash}{70baf632813d80da297ae6c6ce590015}
+      \strng{authorbibnamehash}{70baf632813d80da297ae6c6ce590015}
       \strng{authornamehash}{1f0e1642444b147c90d08ec3520ed8e4}
       \strng{authorfullhash}{70baf632813d80da297ae6c6ce590015}
       \strng{authorfullhashraw}{70baf632813d80da297ae6c6ce590015}
@@ -1913,6 +2003,60 @@
       \range{pages}{1}
       \verb{doi}
       \verb 10.1103/PhysRevA.104.012405
+      \endverb
+    \endentry
+    \entry{periyasamy2022incremental}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=6264bdee7cc9a19b79ddf23918beb9d4}{%
+           family={Periyasamy},
+           familyi={P\bibinitperiod},
+           given={Maniraman},
+           giveni={M\bibinitperiod}}}%
+        {{hash=e7829e0d0338d926074995aec001066c}{%
+           family={Meyer},
+           familyi={M\bibinitperiod},
+           given={Nico},
+           giveni={N\bibinitperiod}}}%
+        {{hash=b1c55347605aa332500281c8dfa988f1}{%
+           family={Ufrecht},
+           familyi={U\bibinitperiod},
+           given={Christian},
+           giveni={C\bibinitperiod}}}%
+        {{hash=2ea65b410ece08482c39869f2884c763}{%
+           family={Scherer},
+           familyi={S\bibinitperiod},
+           given={Daniel\bibnamedelima D.},
+           giveni={D\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=413309ff3fa32e9a56640af1a6a8da8d}{%
+           family={Plinge},
+           familyi={P\bibinitperiod},
+           given={Axel},
+           giveni={A\bibinitperiod}}}%
+        {{hash=2bda9a4832dd039ae380e7b2f3df95c6}{%
+           family={Mutschler},
+           familyi={M\bibinitperiod},
+           given={Christopher},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{e0192e7a5027280cf62609e901f34052}
+      \strng{fullhash}{3540c445988bf6fa12440149d994f558}
+      \strng{fullhashraw}{3540c445988bf6fa12440149d994f558}
+      \strng{bibnamehash}{e0192e7a5027280cf62609e901f34052}
+      \strng{authorbibnamehash}{e0192e7a5027280cf62609e901f34052}
+      \strng{authornamehash}{e0192e7a5027280cf62609e901f34052}
+      \strng{authorfullhash}{3540c445988bf6fa12440149d994f558}
+      \strng{authorfullhashraw}{3540c445988bf6fa12440149d994f558}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2022 IEEE International Conference on Quantum Computing and Engineering (QCE)}
+      \field{title}{Incremental data-uploading for full-quantum classification}
+      \field{year}{2022}
+      \field{pages}{31\bibrangedash 37}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1109/QCE53715.2022.00021
       \endverb
     \endentry
     \entry{huggins2019tensor}{article}{}{}
@@ -1946,8 +2090,8 @@
       \strng{namehash}{3c2cea81c85034b6af4a5ebe49d6f358}
       \strng{fullhash}{5cdf030deb5589f9ed1ecd6e82293e7a}
       \strng{fullhashraw}{5cdf030deb5589f9ed1ecd6e82293e7a}
-      \strng{bibnamehash}{3c2cea81c85034b6af4a5ebe49d6f358}
-      \strng{authorbibnamehash}{3c2cea81c85034b6af4a5ebe49d6f358}
+      \strng{bibnamehash}{5cdf030deb5589f9ed1ecd6e82293e7a}
+      \strng{authorbibnamehash}{5cdf030deb5589f9ed1ecd6e82293e7a}
       \strng{authornamehash}{3c2cea81c85034b6af4a5ebe49d6f358}
       \strng{authorfullhash}{5cdf030deb5589f9ed1ecd6e82293e7a}
       \strng{authorfullhashraw}{5cdf030deb5589f9ed1ecd6e82293e7a}
@@ -1997,8 +2141,8 @@
       \strng{namehash}{4362161142a98baf9b4f2d91a48e296a}
       \strng{fullhash}{badceb8f1a228fdc1a72bf36fa679aa4}
       \strng{fullhashraw}{badceb8f1a228fdc1a72bf36fa679aa4}
-      \strng{bibnamehash}{4362161142a98baf9b4f2d91a48e296a}
-      \strng{authorbibnamehash}{4362161142a98baf9b4f2d91a48e296a}
+      \strng{bibnamehash}{badceb8f1a228fdc1a72bf36fa679aa4}
+      \strng{authorbibnamehash}{badceb8f1a228fdc1a72bf36fa679aa4}
       \strng{authornamehash}{4362161142a98baf9b4f2d91a48e296a}
       \strng{authorfullhash}{badceb8f1a228fdc1a72bf36fa679aa4}
       \strng{authorfullhashraw}{badceb8f1a228fdc1a72bf36fa679aa4}
@@ -2043,8 +2187,8 @@
       \strng{namehash}{d911fdbfce03acdcfd6c325bd3e5824f}
       \strng{fullhash}{f95e3ce55b5a8540529518705f8c2494}
       \strng{fullhashraw}{f95e3ce55b5a8540529518705f8c2494}
-      \strng{bibnamehash}{d911fdbfce03acdcfd6c325bd3e5824f}
-      \strng{authorbibnamehash}{d911fdbfce03acdcfd6c325bd3e5824f}
+      \strng{bibnamehash}{f95e3ce55b5a8540529518705f8c2494}
+      \strng{authorbibnamehash}{f95e3ce55b5a8540529518705f8c2494}
       \strng{authornamehash}{d911fdbfce03acdcfd6c325bd3e5824f}
       \strng{authorfullhash}{f95e3ce55b5a8540529518705f8c2494}
       \strng{authorfullhashraw}{f95e3ce55b5a8540529518705f8c2494}
@@ -2089,8 +2233,8 @@
       \strng{namehash}{ead21e88d73bf88166e7a474b61e31b2}
       \strng{fullhash}{fcfaa7e35b0eb16400c4fb71359e20d3}
       \strng{fullhashraw}{fcfaa7e35b0eb16400c4fb71359e20d3}
-      \strng{bibnamehash}{ead21e88d73bf88166e7a474b61e31b2}
-      \strng{authorbibnamehash}{ead21e88d73bf88166e7a474b61e31b2}
+      \strng{bibnamehash}{fcfaa7e35b0eb16400c4fb71359e20d3}
+      \strng{authorbibnamehash}{fcfaa7e35b0eb16400c4fb71359e20d3}
       \strng{authornamehash}{ead21e88d73bf88166e7a474b61e31b2}
       \strng{authorfullhash}{fcfaa7e35b0eb16400c4fb71359e20d3}
       \strng{authorfullhashraw}{fcfaa7e35b0eb16400c4fb71359e20d3}
@@ -2292,8 +2436,8 @@
       \strng{namehash}{a8a87a12538dbdb246c3bc01b5a3dcc2}
       \strng{fullhash}{46d2e204dc0bc08d019fcff6774ca34f}
       \strng{fullhashraw}{46d2e204dc0bc08d019fcff6774ca34f}
-      \strng{bibnamehash}{a8a87a12538dbdb246c3bc01b5a3dcc2}
-      \strng{authorbibnamehash}{a8a87a12538dbdb246c3bc01b5a3dcc2}
+      \strng{bibnamehash}{46d2e204dc0bc08d019fcff6774ca34f}
+      \strng{authorbibnamehash}{46d2e204dc0bc08d019fcff6774ca34f}
       \strng{authornamehash}{a8a87a12538dbdb246c3bc01b5a3dcc2}
       \strng{authorfullhash}{46d2e204dc0bc08d019fcff6774ca34f}
       \strng{authorfullhashraw}{46d2e204dc0bc08d019fcff6774ca34f}
@@ -2338,8 +2482,8 @@
       \strng{authornamehash}{9e01692dd9b77f31f20353d4ea6310f4}
       \strng{authorfullhash}{9e01692dd9b77f31f20353d4ea6310f4}
       \strng{authorfullhashraw}{9e01692dd9b77f31f20353d4ea6310f4}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{The {UCI} Machine Learning Repository}
@@ -2950,36 +3094,21 @@
     \entry{bergholm2018pennylane}{misc}{}{}
       \true{moreauthor}
       \true{morelabelname}
-      \name{author}{4}{}{%
+      \name{author}{1}{}{%
         {{hash=561d6475ad9a0d32f8d1b33dd8d1dd5c}{%
            family={Bergholm},
            familyi={B\bibinitperiod},
            given={Ville},
            giveni={V\bibinitperiod}}}%
-        {{hash=7f931b8a8e5094419b9a192b65e7c403}{%
-           family={Izaac},
-           familyi={I\bibinitperiod},
-           given={Josh},
-           giveni={J\bibinitperiod}}}%
-        {{hash=566bc76219b4c730f8c2d46f5dcc455a}{%
-           family={Schuld},
-           familyi={S\bibinitperiod},
-           given={Maria},
-           giveni={M\bibinitperiod}}}%
-        {{hash=b2283e26f29ee3d76c9354deb486064e}{%
-           family={Gogolin},
-           familyi={G\bibinitperiod},
-           given={Christian},
-           giveni={C\bibinitperiod}}}%
       }
       \strng{namehash}{e0e311fbe2fd6503a2c44372823bb0fb}
-      \strng{fullhash}{75bcea68f6c4b7c7dd61e4635c4c93ba}
-      \strng{fullhashraw}{75bcea68f6c4b7c7dd61e4635c4c93ba}
+      \strng{fullhash}{e0e311fbe2fd6503a2c44372823bb0fb}
+      \strng{fullhashraw}{e0e311fbe2fd6503a2c44372823bb0fb}
       \strng{bibnamehash}{e0e311fbe2fd6503a2c44372823bb0fb}
       \strng{authorbibnamehash}{e0e311fbe2fd6503a2c44372823bb0fb}
       \strng{authornamehash}{e0e311fbe2fd6503a2c44372823bb0fb}
-      \strng{authorfullhash}{75bcea68f6c4b7c7dd61e4635c4c93ba}
-      \strng{authorfullhashraw}{75bcea68f6c4b7c7dd61e4635c4c93ba}
+      \strng{authorfullhash}{e0e311fbe2fd6503a2c44372823bb0fb}
+      \strng{authorfullhashraw}{e0e311fbe2fd6503a2c44372823bb0fb}
       \field{sortinit}{5}
       \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
@@ -2994,38 +3123,23 @@
     \entry{paszke2019pytorch}{misc}{}{}
       \true{moreauthor}
       \true{morelabelname}
-      \name{author}{4}{}{%
+      \name{author}{1}{}{%
         {{hash=56bf0b340039cf8594436a624ff548a9}{%
            family={Paszke},
            familyi={P\bibinitperiod},
            given={Adam},
            giveni={A\bibinitperiod}}}%
-        {{hash=4ba5062e5919c814aceec188d54c01f2}{%
-           family={Gross},
-           familyi={G\bibinitperiod},
-           given={Sam},
-           giveni={S\bibinitperiod}}}%
-        {{hash=e5dfae4582081d649e3a0d5342050016}{%
-           family={Massa},
-           familyi={M\bibinitperiod},
-           given={Francisco},
-           giveni={F\bibinitperiod}}}%
-        {{hash=b5815e1692fa2d0c1f44eecf509bd7c4}{%
-           family={Lerer},
-           familyi={L\bibinitperiod},
-           given={Adam},
-           giveni={A\bibinitperiod}}}%
       }
       \strng{namehash}{724e74fc18651eb78eb82fbcd1d9dfb1}
-      \strng{fullhash}{4ccee4196ed6e5060ed670a309b99465}
-      \strng{fullhashraw}{4ccee4196ed6e5060ed670a309b99465}
+      \strng{fullhash}{724e74fc18651eb78eb82fbcd1d9dfb1}
+      \strng{fullhashraw}{724e74fc18651eb78eb82fbcd1d9dfb1}
       \strng{bibnamehash}{724e74fc18651eb78eb82fbcd1d9dfb1}
       \strng{authorbibnamehash}{724e74fc18651eb78eb82fbcd1d9dfb1}
       \strng{authornamehash}{724e74fc18651eb78eb82fbcd1d9dfb1}
-      \strng{authorfullhash}{4ccee4196ed6e5060ed670a309b99465}
-      \strng{authorfullhashraw}{4ccee4196ed6e5060ed670a309b99465}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \strng{authorfullhash}{724e74fc18651eb78eb82fbcd1d9dfb1}
+      \strng{authorfullhashraw}{724e74fc18651eb78eb82fbcd1d9dfb1}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{eprinttype}{arXiv}
@@ -3093,8 +3207,8 @@
       \strng{namehash}{84ee906787233faffdded4cb9955a73c}
       \strng{fullhash}{a3072e0f5e96ea4f5648e337734e595a}
       \strng{fullhashraw}{a3072e0f5e96ea4f5648e337734e595a}
-      \strng{bibnamehash}{84ee906787233faffdded4cb9955a73c}
-      \strng{authorbibnamehash}{84ee906787233faffdded4cb9955a73c}
+      \strng{bibnamehash}{a3072e0f5e96ea4f5648e337734e595a}
+      \strng{authorbibnamehash}{a3072e0f5e96ea4f5648e337734e595a}
       \strng{authornamehash}{84ee906787233faffdded4cb9955a73c}
       \strng{authorfullhash}{a3072e0f5e96ea4f5648e337734e595a}
       \strng{authorfullhashraw}{a3072e0f5e96ea4f5648e337734e595a}
@@ -3234,13 +3348,13 @@
       \strng{namehash}{3974389c9cb3a8668a2c1b121ecd2652}
       \strng{fullhash}{427bd6f20185dae8cb4df0622e315785}
       \strng{fullhashraw}{427bd6f20185dae8cb4df0622e315785}
-      \strng{bibnamehash}{3974389c9cb3a8668a2c1b121ecd2652}
-      \strng{authorbibnamehash}{3974389c9cb3a8668a2c1b121ecd2652}
+      \strng{bibnamehash}{427bd6f20185dae8cb4df0622e315785}
+      \strng{authorbibnamehash}{427bd6f20185dae8cb4df0622e315785}
       \strng{authornamehash}{3974389c9cb3a8668a2c1b121ecd2652}
       \strng{authorfullhash}{427bd6f20185dae8cb4df0622e315785}
       \strng{authorfullhashraw}{427bd6f20185dae8cb4df0622e315785}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{howpublished}{UCI Machine Learning Repository}
@@ -3271,8 +3385,8 @@
       \strng{authornamehash}{17f92d2aa54ad525fcc1dd52f66cec30}
       \strng{authorfullhash}{17f92d2aa54ad525fcc1dd52f66cec30}
       \strng{authorfullhashraw}{17f92d2aa54ad525fcc1dd52f66cec30}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Expert Systems with Applications}

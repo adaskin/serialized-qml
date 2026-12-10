@@ -5,7 +5,7 @@
 simulation code for the paper:   
 DASKIN, Ammar (2026). Benchmarking quantum classifiers against classical neural networks at matched parameter counts using serialized circuits. Zenodo. https://doi.org/10.5281/zenodo.24059444
 
-
+**in v2: we changed the title.**
 
 
 A patch-serialized quantum image classifier written in PennyLane: one circuit class (`src/qcircuit.py`), native parameterized gates only, 7 qubits whatever the image size. The image is fed 2x2 pixels at a time (one pixel per qubit); every patch has its own trainable block W_t, so the number of parameters grows with the number of patches while the qubit count and the depth per patch stay fixed. The aim is a clear, scalable circuit whose parameter count can match classical models, not a quantum advantage. Design, parameter scaling and checks: [reports/circuit.md](reports/circuit.md).
