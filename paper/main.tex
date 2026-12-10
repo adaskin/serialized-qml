@@ -20,10 +20,16 @@
 \usepackage[
     style=numeric,
     sorting=none,
+    maxbibnames=5,
+    minbibnames=1,
     eprint=true,
     doi=true,
 ]{biblatex}
 \addbibresource{main.bib}
+\appto{\bibsetup}{\emergencystretch=1em}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
 \usepackage[
   colorlinks=true,
   linkcolor=blue,
