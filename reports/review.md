@@ -150,6 +150,6 @@ The untrained coherent circuit, L = 4, with 1 to 7 memory qubits (n = 5 to 11), 
 
 - The product-gate control also cuts the memory off from the input, so it tests interactions between qubits together with entanglement.
 - The frozen circuit sits in the regime where gradients and readout features concentrate; it is a weak random-feature model, not the best fixed quantum feature map.
-- The feature-order control has one training seed; the depth-matched tied control ran only on the four sets with four to six patches.
+- The feature-order control has one training seed; the parameter-matched tied control (N times deeper) ran only on the four sets with four to six patches.
 - The structured classical baselines are not exactly parameter-matched (RNN within 8%, MPS within 21% and about 20% smaller on the image sets, HMM 1.5 to 2 times larger).
 - The gradient study covers 5 to 11 qubits and one angle per block; it shows the trend over this range, not an asymptotic law.

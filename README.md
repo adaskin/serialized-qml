@@ -53,7 +53,7 @@ The raw files of the extra datasets are not committed (`data/raw/tier/`, sources
 Controls added after a (mock) journal review, on the same splits and recipe (results in `data/results/review/`):
 
 - `python src/bench.py --set review` runs 110 circuit controls on Waveform, Wall-Following, Letter, Dry Bean, Landsat, Spambase and MNIST 8x8 (3 vs 5, 10 classes):
-  - **tied blocks**: one W reused at every patch, plus a depth-matched tied block on the 4- to 6-patch sets
+  - **tied blocks**: one W reused at every patch, plus a parameter-matched tied block (N times deeper) on the 4- to 6-patch sets
   - **product gates**: every CRot replaced by a Rot, so the state stays a product state with the same parameter count
   - **frozen random circuit**: only the linear head is trained
   - **three random feature orders**
