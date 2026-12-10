@@ -1,9 +1,9 @@
 # Serialized QML
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24059444.svg)](https://doi.org/10.5281/zenodo.24059444) 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24059443.svg)](https://doi.org/10.5281/zenodo.24059443) 
 
 simulation code for the paper:   
-DASKIN, Ammar (2026). Benchmarking quantum classifiers against classical neural networks at matched parameter counts using serialized circuits. Zenodo. https://doi.org/10.5281/zenodo.24059444
+DASKIN, Ammar (2026). Benchmarking quantum classifiers against classical neural networks at matched parameter counts using serialized circuits. Zenodo. https://doi.org/10.5281/zenodo.24059443
 
 **in v2: we changed the title.**
 
@@ -116,6 +116,6 @@ paper/              the manuscript (main.tex with supplementary.tex)
 
 ## Citation
 If you use this code or the result files, please cite  the paper:  
-DASKIN, A. (2026). Benchmarking quantum classifiers against classical neural networks at matched parameter counts using serialized circuits. Zenodo. https://doi.org/10.5281/zenodo.24059444
+DASKIN, A. (2026). Benchmarking quantum classifiers against classical neural networks at matched parameter counts using serialized circuits. Zenodo. https://doi.org/10.5281/zenodo.24059443
 
 
