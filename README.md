@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24059444.svg)](https://doi.org/10.5281/zenodo.24059444) 
 
 simulation code for the paper:   
-DASKIN, Ammar (2026). Serialized quantum classifiers decouple the number of parameters from the number of qubits. Zenodo. https://doi.org/10.5281/zenodo.24059444
+DASKIN, Ammar (2026). Benchmarking quantum classifiers against classical neural networks at matched parameter counts using serialized circuits. Zenodo. https://doi.org/10.5281/zenodo.24059444
 
 
 
@@ -53,7 +53,7 @@ The raw files of the extra datasets are not committed (`data/raw/tier/`, sources
 Controls added after a (mock) journal review, on the same splits and recipe (results in `data/results/review/`):
 
 - `python src/bench.py --set review` runs 110 circuit controls on Waveform, Wall-Following, Letter, Dry Bean, Landsat, Spambase and MNIST 8x8 (3 vs 5, 10 classes):
-  - **tied blocks**: one W reused at every patch, plus a depth-matched tied block on the 4- to 6-patch sets
+  - **tied blocks**: one W reused at every patch, plus a parameter-matched tied block (N times deeper) on the 4- to 6-patch sets
   - **product gates**: every CRot replaced by a Rot, so the state stays a product state with the same parameter count
   - **frozen random circuit**: only the linear head is trained
   - **three random feature orders**
@@ -116,6 +116,6 @@ paper/              the manuscript (main.tex with supplementary.tex)
 
 ## Citation
 If you use this code or the result files, please cite  the paper:  
-DASKIN, A. (2026). Serialized quantum classifiers decouple the number of parameters from the number of qubits. Zenodo. https://doi.org/10.5281/zenodo.24059444
+DASKIN, A. (2026). Benchmarking quantum classifiers against classical neural networks at matched parameter counts using serialized circuits. Zenodo. https://doi.org/10.5281/zenodo.24059444
 
 

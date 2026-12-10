@@ -31,7 +31,7 @@ Seeds are 42, 43 and 44 unless stated otherwise. Unless stated otherwise, every 
 | `_rozzzxxxyyy` | three-basis readout (42 features) |
 | `L9` in place of `L4` | depth control for the three-basis readout on Letter |
 | `_mlp_` in place of `_linear_` | MLP head (64 units) instead of the linear layer, Letter only |
-| `_tied` | one block reused at every patch; with `L16` / `L24` (4 x patches layers) it is the depth-matched tied block |
+| `_tied` | one block reused at every patch; with `L16` / `L24` (4 x patches layers) it is the parameter-matched tied block (as many parameters as the main circuit, N times deeper) |
 | `_product` | every CRot replaced by a Rot on its target (product state, same parameter count) |
 | `_frozen` | block angles uniform in [-pi, pi) and frozen, only the linear head trained |
 | `_perm1`, `_perm2`, `_perm3` | tabular features in a random order (numpy seed 1, 2, 3), seed 42 |

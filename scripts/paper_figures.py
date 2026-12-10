@@ -1,7 +1,9 @@
 """Figures and tables of the paper's method section, rebuilt from data/results (no torch needed):
 
     python scripts/paper_figures.py      ->  paper/figures/fig_capacity.pdf, fig_classical.pdf, fig_gradients.pdf, fig_bench.pdf,
-                                             paper/tables/mnist_results.tex, bench_results.tex
+                                             fig_gradvar.pdf, and every table in paper/tables (mnist_results, mnist_amplitude,
+                                             bench_results, bench_balanced, readout_results, letter_variants, review_controls,
+                                             struct_baselines, paired_tests)
 
 Re-run it when the grid has finished; the .tex files only \\input / \\includegraphics these outputs, so no number is typed by hand.
 Numbers: test accuracy at the last epoch (100), mean +- std over seeds. Classical models: learning rate with the best mean validation accuracy.
@@ -73,19 +75,22 @@ def errplot(ax, x, rs, **kw):
 
 def fig_capacity(q, best):
     """accuracy vs number of trainable parameters: the serialized circuit (parameters grow with patches and L, qubits fixed at 7)
-    and the amplitude-encoding circuits on 4 and 7 qubits (14x14 inputs, 2/4/8 layers) with the same block and readout."""
+    and the amplitude-encoding circuits on 4 and 7 qubits (14x14 inputs, 2/4/8 layers) with the same block and readout.
+    L = 2 and L = 4 are joined only within one image size (open markers: 8x8, filled: 14x14), because a larger image also
+    changes the input and the initial encoding scale."""
     fig, axs = plt.subplots(2, 2, figsize=(6.4, 5.0))
     axs = axs.ravel()
     for ax, task in zip(axs, TASKS):
-        for mem, color, marker, label in (("coherent", BLUE, "o", "serialized, coherent memory (7 qubits)"),
-                                          ("measured", ORANGE, "s", "serialized, measured memory (7 qubits)")):
-            pts = [(params(q[(task, s, mem, L)]), stat(q[(task, s, mem, L)])) for s, L in CELLS if q.get((task, s, mem, L))]
-            ax.errorbar([p for p, _ in pts], [s[0] for _, s in pts], [s[1] for _, s in pts], color=color, marker=marker, lw=1.8, ms=6.5,
-                        mec="white", capsize=3, elinewidth=1, label=label, zorder=3)
+        for mem, color, marker in (("coherent", BLUE, "o"), ("measured", ORANGE, "s")):
+            for size, filled in ((8, False), (14, True)):
+                pts = [(params(q[(task, size, mem, L)]), stat(q[(task, size, mem, L)])) for L in (2, 4) if q.get((task, size, mem, L))]
+                ax.errorbar([p for p, _ in pts], [s[0] for _, s in pts], [s[1] for _, s in pts], color=color, marker=marker, lw=1.8,
+                            ms=6.5, mfc=color if filled else "white", mec="white" if filled else color, mew=1.2, capsize=3, elinewidth=1,
+                            label=f"serialized, {mem} memory, ${size}\\times{size}$, $L=2,4$ (7 qubits)", zorder=3)
         for n, color, marker in ((7, AQUA, "^"), (4, VIOLET, "v")):
             pts = [(params(q[(task, 14, f"amp{n}", L)]), stat(q[(task, 14, f"amp{n}", L)])) for L in (2, 4, 8) if q.get((task, 14, f"amp{n}", L))]
             ax.errorbar([p for p, _ in pts], [s[0] for _, s in pts], [s[1] for _, s in pts], color=color, marker=marker, lw=1.6, ls="--", ms=6.5,
-                        mec="white", capsize=3, elinewidth=1, label=f"amplitude encoding, {n} qubits")
+                        mec="white", capsize=3, elinewidth=1, label=f"amplitude encoding, {n} qubits, $L=2,4,8$")
         ax.set_xscale("log")
         ax.set_xticks([100, 1000, 10000], ["100", "1000", "10000"])
         ax.minorticks_off()
@@ -95,7 +100,7 @@ def fig_capacity(q, best):
         ax.set_xlabel("trainable parameters")
     for ax in axs[::2]:
         ax.set_ylabel("test accuracy (%)")
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=1, frameon=False, bbox_to_anchor=(0.5, -0.15))
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.11), fontsize=7.5)
     fig.tight_layout()
     fig.subplots_adjust(hspace=0.35)
     fig.savefig(FIG / "fig_capacity.pdf", bbox_inches="tight")
@@ -267,7 +272,7 @@ def fig_bench(b):
               ("serialized, measured memory", ORANGE, "s", 52, lambda d: b.get((d, "measured"))),
               ("serialized, coherent, three-basis readout", VIOLET, "D", 44, lambda d: b.get((d, "readout42"))),
               ("amplitude encoding, 7 qubits ($L=4$ or 8, by validation)", AQUA, "^", 60, lambda d: amp_by_val(b, d)))
-    ensemble = (("gradient-boosted trees (ensemble of 300 trees)", GREY, "X", 60, lambda d: b.get((d, "hgb"))),)
+    ensemble = (("gradient-boosted trees (300 boosting iterations)", GREY, "X", 60, lambda d: b.get((d, "hgb"))),)
     for a, series, title in ((ax, single, "a  single models"), (bx, ensemble, "b  ensemble, for reference")):
         a.axvspan(-2.5, 2.5, color="#eeede9", zorder=0)
         a.axvline(0, color=GREY, lw=0.8, zorder=1)
@@ -296,6 +301,8 @@ def fig_bench(b):
 
 def bench_summary(b):
     """the numbers quoted in the text"""
+    p = sorted(params(b[(d, k)]) for d, _ in BENCH for k in ("amp4", "amp8"))
+    print(f"amplitude params on the twelve datasets {p[0]}-{p[-1]} (L = 4 and 8)")
     diff = lambda d, a, c: stat(b[(d, a)])[0] - stat(b[(d, c)])[0]
     for d, name in BENCH:
         amp = stat(amp_by_val(b, d))[0]
@@ -340,22 +347,25 @@ def readout_table(q, b):
 
 
 def letter_table(b):
-    """supplementary table: Letter, circuit readout/head/depth variants against a one-hidden-layer MLP of the same size"""
-    rows = [("$Z$, $ZZ$ (14 features), linear head, $L=4$", b[("letter", "circuit")], b[("letter", "mlp")]),
-            ("$Z$, $ZZ$ (14 features), linear head, $L=9$", b[("letter", "control_L9")], []),
-            ("$+X$, $XX$, $Y$, $YY$ (42 features), linear head, $L=4$", b[("letter", "readout42")], b[("letter", "mlp_mb")]),
-            ("$Z$, $ZZ$ (14 features), MLP head (64 units), $L=4$", b[("letter", "circuit_mlphead")], b[("letter", "mlp_head")])]
+    """main-text table: Letter, where added parameters go (circuit depth, readout width, non-linear head), each against a
+    one-hidden-layer MLP of the same size. change: test accuracy minus that of the original circuit (first row), from unrounded means."""
+    rows = [("14 ($Z$, $ZZ$)", "linear", 4, b[("letter", "circuit")], b[("letter", "mlp")]),
+            ("14 ($Z$, $ZZ$)", "linear", 9, b[("letter", "control_L9")], []),
+            ("42 ($Z$, $ZZ$, $X$, $XX$, $Y$, $YY$)", "linear", 4, b[("letter", "readout42")], b[("letter", "mlp_mb")]),
+            ("14 ($Z$, $ZZ$)", "MLP, 64 units", 4, b[("letter", "circuit_mlphead")], b[("letter", "mlp_head")])]
+    ref = stat(b[("letter", "circuit")])[0]
     n = lambda rs: f"{params(rs):,}".replace(",", "\\,")
     def f(rs, bold):
         v = f"{stat(rs)[0]:.1f}"
         return ("$\\mathbf{" + v + "}" if bold else "$" + v) + f"\\pm{stat(rs)[1]:.1f}$"
-    out = ["% generated by scripts/paper_figures.py -- do not edit", "\\begin{tabular}{@{}lrlrl@{}}", "\\toprule",
-           " & \\multicolumn{2}{c}{circuit} & \\multicolumn{2}{c@{}}{MLP, same size} \\\\",
-           "\\cmidrule(lr){2-3}\\cmidrule(l){4-5}",
-           "readout and head & params & accuracy & params & accuracy \\\\", "\\midrule"]
-    for name, c, m in rows:
+    out = ["% generated by scripts/paper_figures.py -- do not edit", "\\begin{tabular}{@{}llrrlrrl@{}}", "\\toprule",
+           " & & & \\multicolumn{3}{c}{circuit} & \\multicolumn{2}{c@{}}{MLP, same size} \\\\",
+           "\\cmidrule(lr){4-6}\\cmidrule(l){7-8}",
+           "measured observables & head & $L$ & params & accuracy & change & params & accuracy \\\\", "\\midrule"]
+    for i, (obs, head, L, c, m) in enumerate(rows):
         top = max(stat(rs)[0] for rs in (c, m) if rs)
-        out.append(f"{name} & {n(c)} & {f(c, bool(m) and bold_if(stat(c)[0], top))} & " +
+        change = "--" if i == 0 else f"${stat(c)[0] - ref:+.1f}$"
+        out.append(f"{obs} & {head} & {L} & {n(c)} & {f(c, bool(m) and bold_if(stat(c)[0], top))} & {change} & " +
                    (f"{n(m)} & {f(m, bold_if(stat(m)[0], top))}" if m else "-- & --") + " \\\\")
     out += ["\\bottomrule", "\\end{tabular}"]
     (TAB / "letter_variants.tex").write_text("\n".join(out) + "\n")
@@ -436,7 +446,7 @@ def review_collect(q, b):
 
 def review_table(r):
     """Table of the circuit controls: test accuracy (mean +- std over the seeds present) of the circuit and of each control."""
-    cols = (("ref", "circuit"), ("tied", "tied blocks"), ("tiedmatched", "tied, same params"), ("product", "product gates"),
+    cols = (("ref", "circuit"), ("tied", "shared, same depth"), ("tiedmatched", "shared, same params"), ("product", "product gates"),
             ("frozen", "frozen random"))
     cell = lambda rs: "--" if not rs else f"${stat(rs)[0]:.1f}${{\\scriptsize$\\pm{stat(rs)[1]:.1f}$}}" + ("" if len(rs) == 3 else f"$^{{{len(rs)}}}$")
     out = ["% generated by scripts/paper_figures.py -- do not edit", "\\begin{tabular}{@{}lrr" + "r" * len(cols) + "r@{}}", "\\toprule",
@@ -513,6 +523,7 @@ def review_summary(r):
     for d, name in REVIEW_SETS:
         print(f"{d:15s} " + "  ".join("{} {:+5.1f} ({:+.1f}..{:+.1f}) [{}]".format(k, *paired(d, k)) for k in ("tied", "tiedmatched", "product", "frozen")
                                        if r.get((d, k))))
+    rows = []
     for d, name in BENCH:
         q, m = r.get((d, "pred")), r.get((d, "mlp_pred"))
         if not q or not m:
@@ -524,7 +535,24 @@ def review_summary(r):
         n01, n10 = sum(u and not v for u, v in zip(a, c)), sum(v and not u for u, v in zip(a, c))
         k, n = min(n01, n10), n01 + n10
         pval = min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0
-        print(f"McNemar {name:15s} circuit-MLP {100 * (sum(a) - sum(c)) / len(a):+5.1f}  ({n01} vs {n10})  p = {pval:.2g}")
+        N, diff = len(a), (n01 - n10) / len(a)                 # paired difference; Wald 95% interval for paired proportions
+        half = 1.96 * ((n01 + n10) / N - diff ** 2) ** 0.5 / N ** 0.5
+        rows.append(dict(name=name, N=N, diff=100 * diff, lo=100 * (diff - half), hi=100 * (diff + half), n01=n01, n10=n10, p=pval))
+    order, running = sorted(range(len(rows)), key=lambda i: rows[i]["p"]), 0.0
+    for rank, i in enumerate(order):                           # Holm correction over the paired tests
+        running = max(running, min(1.0, (len(rows) - rank) * rows[i]["p"]))
+        rows[i]["holm"] = running
+    fmt = lambda p: f"{p:.2f}" if p >= 0.1 else (f"{p:.3f}" if p >= 0.001 else "$<0.001$")
+    out = ["% generated by scripts/paper_figures.py -- do not edit", "\\begin{tabular}{@{}lrrrrrr@{}}", "\\toprule",
+           "dataset & test examples & circuit $-$ MLP & 95\\% interval & discordant & $p$ & Holm $p$ \\\\", "\\midrule"]
+    for x in rows:
+        print(f"McNemar {x['name']:15s} circuit-MLP {x['diff']:+5.1f}  [{x['lo']:+.1f}, {x['hi']:+.1f}]  ({x['n01']} vs {x['n10']})  "
+              f"p = {x['p']:.2g}  Holm p = {x['holm']:.2g}")
+        n_test = f"{x['N']:,}".replace(",", "\\,")
+        out.append(f"{x['name']} & {n_test} & ${x['diff']:+.1f}$ & $[{x['lo']:+.1f}, {x['hi']:+.1f}]$ & {x['n01']} / {x['n10']} & "
+                   f"{fmt(x['p'])} & {fmt(x['holm'])} \\\\")
+    out += ["\\bottomrule", "\\end{tabular}"]
+    (TAB / "paired_tests.tex").write_text("\n".join(out) + "\n")
 
 
 BENCH_MLP = {}
