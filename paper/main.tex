@@ -271,19 +271,19 @@ The comparisons so far do not show which parts of the circuit produce its accura
   %}
 \end{table*}
 
-\paragraph{Position-specific blocks.}
+\subsubsection{Position-specific blocks}
 Sharing one block across all patches at the same depth, as a recurrent quantum cell does, lowers the mean accuracy on all eight tasks. The loss is marginal on Waveform and Dry Bean, a few points on Landsat, Spambase, Wall-Following and MNIST 3 vs.\ 5, and large on the two tasks with many classes, Letter and MNIST with ten classes. This shared circuit also has $N$ times fewer block parameters, so on the four sets with four to six patches we also shared a block $N$ times deeper, which has the parameter count of the original circuit but executes $N^2L$ block layers. It recovers the loss on Waveform, where it is even slightly ahead, and on Dry Bean, part of it on Letter and little of it on Wall-Following. On Letter and Wall-Following, position-specific parameters therefore helped under the tested schedule, beyond what the same number of shared parameters gave.
 
-\paragraph{Entangling gates.}
+\subsubsection{Entangling gates}
 Replacing every controlled rotation by a single-qubit rotation with the same angles keeps the nominal parameter count but removes all interaction between qubits: each system qubit then sees only the features in its own position of every patch, the memory qubits are disconnected from the input, and the $ZZ$ features factorize. Consecutive single-qubit rotations between two encodings also combine into one, so the control has fewer effective parameters than its nominal count. The accuracy falls on all eight tasks, by about a point on Spambase and Dry Bean, by two to nine points on MNIST 3 vs.\ 5, Waveform, Landsat and Wall-Following, and by about twenty points on MNIST with ten classes and on Letter. Bowles et al.\ found that removing entanglement often did no harm in their models~\cite{bowles2024better}. Here it does harm, most on the tasks with many classes. Since the product control removes the link through the memory and reduces the effective freedom together with the entanglement, it is evidence for the value of interactions between the qubits in this architecture, not for entanglement as such as a resource.
 
-\paragraph{Training the circuit.}
+\subsubsection{Training the circuit}
 With the circuit frozen at random angles and only the linear head trained, the accuracy drops far more than in any other control, by 17 to 68 points, most on MNIST with ten classes, where it falls to about a quarter of that of the trained circuit. The frozen control also changes the initialization of the blocks, from near-identity to uniform random angles, so it compares the trained circuit with one particular frozen feature map. Random angles are the regime in which the gradients concentrate (Fig.~\ref{fig:gradvar}), and the readout features concentrate in the same way, so this is a weak random-feature model. The accuracy therefore comes from training the circuit rather than from this feature map; the control does not show that no fixed quantum feature map could do better.
 
-\paragraph{Feature order.}
+\subsubsection{Feature order}
 The tabular features enter in the order of the data file. Three random orders (seed 42) leave Waveform and Dry Bean essentially unchanged but raise the accuracy on the other four sets, on every order, by up to about six points on Letter. The file order was therefore not favourable to the circuit, and on Letter part of its gap to the MLP depends on the order of the features, which the MLP does not see.
 
-\paragraph{Classical models with the structure of the circuit.}
+\subsubsection{Classical models with the structure of the circuit}
 The MLP sees all features at once. We therefore also trained three classical models that read the input patch by patch with position-specific parameters, as the circuit does: a recurrent network with its own weights at every step and a matrix-product-state classifier with one tensor per feature, both sized as close as their hidden or bond dimension allows to the parameter count of the circuit (within $8\%$ and $21\%$; the matrix-product state has about $20\%$ fewer parameters on the image sets), and an input-driven hidden Markov model with eight states, the classical counterpart of the measured circuit, whose size is fixed by its states (Supplementary Table~\ref{tab:struct}; Methods). On the tabular sets the recurrent network and the matrix-product state are about as accurate as the MLP and ahead of the circuit on most sets. On the 49-patch image sets, however, the circuit is ahead of both, clearly on Kuzushiji-MNIST and slightly on BloodMNIST and Fashion-MNIST, and level on PneumoniaMNIST, whereas on MNIST $8\times8$ with 16 patches it is about a point behind the better of the two. The eight-state Markov model is the weakest model on eleven of the fourteen tasks, but not on Waveform, where it is ahead of the measured circuit, Spambase, where it is ahead of the coherent one, and Credit Default, where it is level with the coherent circuit and slightly ahead of the MLP. The more informative comparison is with the measured circuit, which carries the same eight states between patches: it is ahead of the Markov model on seven of the eight tabular sets and on both MNIST tasks, although the Markov model has $1.5$ to $2$ times as many parameters; how the transition probabilities are parameterized therefore matters, and the circuit computes useful ones.
 
 %\input{discussion}
@@ -338,6 +338,10 @@ This work is not supported by any funding source.
 \printbibliography
 \clearpage
 \appendices
+% \renewcommand{\thefigure}{S\arabic{figure}}
+% \renewcommand{\thetable}{S\arabic{table}}
+% \setcounter{figure}{0}
+% \setcounter{table}{0}
 \input{method} 
 \input{supplementary}
 

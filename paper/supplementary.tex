@@ -2,7 +2,6 @@
 \section{Supplementary Information}
 \label{sec:supp}
 
-
 \subsection{Gates of one patch}
 
 Supplementary Fig.~\ref{fig:onepatch} shows the gates acting on one patch, as drawn by PennyLane for $L=2$: the encoding rotations on the system qubits, the $\mathrm{Rot}$ layers and $\mathrm{CRot}$ chains of $W_i$, and $W_c$ with the controlled rotations from each ancilla to the system qubits.
@@ -47,7 +46,7 @@ Supplementary Table~\ref{tab:datasets} describes the datasets and Supplementary 
   \caption{The twelve further datasets. $d$: features, $N$: patches of four features, $k$: classes. Tabular sets keep their natural class frequencies (majority class in the last column); the image sets are class balanced except PneumoniaMNIST, which keeps its official splits.}
   \label{tab:datasets}
   \footnotesize
-  \resizebox{\textwidth}{!}{%
+  %\resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}llrrrrr@{}}
     \toprule
     dataset & source & $d$ & $N$ & $k$ & train / val / test & majority \\
@@ -66,7 +65,8 @@ Supplementary Table~\ref{tab:datasets} describes the datasets and Supplementary 
     PneumoniaMNIST & MedMNIST v2~\cite{yang2023medmnist,kermany2018pneumonia}, $14\times14$ & 196 & 49 & 2 & 4\,708 / 524 / 624 & 62.5\% \\
     Kuzushiji-MNIST & \cite{clanuwat2018kmnist}, $14\times14$ & 196 & 49 & 10 & 10\,000 / 2\,000 / 10\,000 & 10\% \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}
+  %}
 \end{table*}
 
 \begin{table*}[tbhp]
@@ -74,8 +74,10 @@ Supplementary Table~\ref{tab:datasets} describes the datasets and Supplementary 
   \caption{Test accuracy (\%) on twelve further datasets at the last epoch, mean $\pm$ standard deviation over three seeds; the best mean of each row is in bold. $k$: classes, $N$: patches of four features, params: parameters of the circuit with coherent memory and $L=4$, which is also the size of the MLP and the CNN. Amplitude: the whole input loaded once as the amplitude vector of the same seven qubits, with $L=4$ or $8$ layers of the same block ($39L+15k$ parameters, 186--702). Gradient boosting: scikit-learn histogram gradient boosting with 300 boosting iterations, shown as a reference, not tuned. Measured memory was run on the tabular sets only (above the line).}
   \label{tab:bench}
   \footnotesize
-  \setlength{\tabcolsep}{2.5pt}
-  \resizebox{\textwidth}{!}{\input{tables/bench_results}}
+  %\setlength{\tabcolsep}{2.5pt}
+  %\resizebox{\textwidth}{!}{
+    \input{tables/bench_results}
+   %}
 \end{table*}
 
 \begin{table*}[tbhp]
