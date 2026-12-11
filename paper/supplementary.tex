@@ -23,7 +23,7 @@ Supplementary Tables~\ref{tab:mnist-results} and~\ref{tab:mnist-amp} give the te
 
 \begin{table}[H]
   \centering
-  \caption{MNIST test accuracy (\%) at the last epoch, mean $\pm$ standard deviation over three seeds. Classical models are sized to the parameter count of the circuit with the given $L$; logistic regression does not depend on $L$. The best mean of each column within each block is in bold. $^\dagger$One of the three seeds (seed 44) stalled at about 47\% training accuracy and is included in the mean; the other two reach 71.6\% and 72.7\%.}
+  \caption{MNIST test accuracy (\%) at the last epoch, mean $\pm$ standard deviation over three seeds. Classical models are sized to the parameter count of the circuit with the given $L$ (counts in Supplementary Table~\ref{tab:params}); logistic regression does not depend on $L$. The best mean of each column within each block is in bold. $^\dagger$One of the three seeds (seed 44) stalled at about 47\% training accuracy and is included in the mean; the other two reach 71.6\% and 72.7\%.}
   \label{tab:mnist-results}
   \footnotesize
   \setlength{\tabcolsep}{3pt}
@@ -86,6 +86,18 @@ Supplementary Table~\ref{tab:datasets} describes the datasets and Supplementary 
   \footnotesize
   \setlength{\tabcolsep}{2.5pt}
   \resizebox{\textwidth}{!}{\input{tables/bench_balanced}}
+\end{table}
+
+\subsection{Parameter counts}
+
+Supplementary Table~\ref{tab:params} lists the parameter counts of the serialized circuit and of the classical models sized to it. The MLP is sized through its number of hidden units and the CNN through its number of channels, so the counts approach that of the circuit only in steps: the MLPs lie within 2.5\% of the circuit on MNIST and within 1.1\% on the twelve datasets, the CNNs within 7.8\% and 2.9\%.
+
+\begin{table}[H]
+  \centering
+  \caption{Number of trainable parameters of the serialized circuit (the coherent and the measured variant have the same count) and of the MLP and CNN sized to it, on MNIST (upper part) and on the twelve further datasets (lower part).}
+  \label{tab:params}
+  \footnotesize
+  \input{tables/param_counts}
 \end{table}
 
 \subsection{Classical models with the structure of the circuit}
