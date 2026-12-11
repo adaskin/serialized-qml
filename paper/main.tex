@@ -1,6 +1,4 @@
-\documentclass[11pt]{article}
-
-\usepackage[a4paper,margin=2.5cm]{geometry}
+\documentclass[letterpaper]{IEEEtran}
 
 \usepackage{graphicx}
 \usepackage{subcaption}
@@ -8,6 +6,7 @@
 \usepackage{amsmath, amsfonts,amssymb}
 \usepackage{booktabs}
 \usepackage{float}
+\usepackage{placeins}   
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{qblue}{HTML}{2A78D6}
@@ -57,8 +56,9 @@
 \begin{document}
 \maketitle
 
+
 \begin{abstract}
-Quantum machine learning models are often compared with classical networks that have far more parameters and no restriction on how features are represented. We study a serialized classifier that reads four features at a time on seven qubits. Each position has its own trainable block, and consecutive positions are linked coherently or through three measured memory bits, so the parameter count grows with the input, not the register. In exact, noiseless simulations the coherent variant is generally comparable to a same-size MLP and mostly better than smaller single-upload amplitude-encoding circuits. In particular, on MNIST it is at most two points behind the MLP with two or four classes and two to four with ten; on twelve further datasets it is within 2.5 points of the MLP on eight, ahead on two, behind on two with many classes, and ahead of amplitude encoding on eleven. Sharing one block across positions, removing entangling gates or training only the readout lowers accuracy.
+Because of the training difficulties such as barren plateau phenomenon in multi-layer quantum circuits, quantum machine learning (QML) models are often compared with classical networks which have far more parameters and no restriction on how features are represented. To represent each feature with a qubit and increase the parameter count of a QML model freely to match it to classical MLP models on the same task in parameter count, we study a serialized quantum classifier circuit that reads four features at a time on seven qubits. In this circuit, each input position has its own trainable block, and consecutive positions are linked either coherently or through three measured memory bits, so the parameter count grows with the input rather than with the register. In exact, noiseless simulations, the coherent variant is generally comparable to a parameter-matched MLP and mostly better than smaller single-upload amplitude-encoding circuits. In particular, on MNIST it is at most a few points behind for binary and ten-class tasks; on twelve further datasets it is within 2.5 points of the MLP on eight, ahead on two, behind on two with many classes, and ahead of amplitude encoding on eleven. We further study the circuit structure and find that sharing one block across positions, removing entangling gates, or training only the readout lowers accuracy. This indicates that entangling gates can be a necessary component for certain QML models to carry information across positions and improve accuracy. Since the observed performance gap with classical MLPs is small, this suggests that with further improvements in training and noise mitigation, quantum circuits can be competitive with classical networks of similar size.
 \end{abstract}
 
 \section{Introduction}
@@ -76,11 +76,14 @@ Together, these properties help to explain why QML models that imitate classical
 
 To explore these issues, we introduce a serialized quantum architecture that processes an image as a sequence of local $2\times2$ patches; the name refers to this sequential loading of the input, not to data serialization in software. Each patch is encoded into a small set of data qubits, and information is carried from one patch to the next either coherently, with every qubit keeping its state, or only through the measured bits of persistent ancilla qubits. Crucially, each patch position has its own independent trainable transformation $W_i$ instead of one transformation reused at every step, and a shared transformation $W_c$ on the ancillas can learn relationships across the sequence. Features are thus loaded into the same qubits one patch at a time, while the number of independent parameters grows with the number of patches and the number of physical qubits does not. Because the encoding is defined per patch and not as one global encoding of a high-dimensional image, parameter sharing, encoding, normalization and capacity can be varied independently. The design gives a controlled way to ask whether a better feature mapping and a larger parameter count can overcome some of the limitations of conventional QML architectures.
 
+\textbf{Related works.}
 At first sight, serialization makes the architecture resemble recurrent quantum models, which were proposed to process sequential data while retaining information across time steps. Recurrent quantum neural networks and quantum recurrent neural networks carry information between steps in a hidden register~\cite{bausch2020recurrentqnn,li2023qrnn}, and applying a parameterized circuit at each step can be made efficient to train~\cite{siemaszko2023rapidqrnn}. Quantum long short-term memory networks add gating mechanisms analogous to those of classical LSTMs, with variational circuits in place of the classical computations of the input, forget and output gates~\cite{chen2022qlstm}. Unitary hidden-state evolution preserves the norm, but this alone does not guarantee trainability, and sufficiently deep circuits of this kind may still show barren plateaus~\cite{cerezo2021vqa,mcclean2018barren}.
 
 The serialized architecture differs from these models mainly in its parameterization. Recurrent models share their parameters across time steps, which limits their ability to apply position-specific transformations; here each patch position has its own $W_i$, so the parameter count can follow the input without a proportional increase in the number of qubits. The persistent ancillas separate a data register from a context register, and because each local transformation acts on a small circuit, this organization may also be a useful setting for studying how circuit structure relates to trainability. Any reduction in barren-plateau behaviour, however, has to be established empirically and not assumed. The purpose of the architecture is not to introduce another recurrent cell but to provide a controlled setting for studying parameter capacity and local feature encoding; it lies between a fully shared recurrent circuit and a far more complex gated one.
 
-The circuit also has close relatives outside recurrent models. Data re-uploading classifiers add trainable parameters at a fixed register, down to a single qubit, by loading the input repeatedly with new parameters between the uploads~\cite{perezsalinas2020reuploading,perezsalinas2021onequbit}; here, instead, each feature is loaded once on its own qubit, and the parameters grow because each patch position has its own block. Closest to the coherent variant of our circuit is incremental data uploading~\cite{periyasamy2022incremental}, which loads a downscaled image one line of pixels at a time onto the same ten qubits, interleaves these uploads with variational layers and reads the classes out at the end. A sequence of site-dependent blocks that pass a register from one step to the next is also the circuit form of a matrix-product state, and tensor-network classifiers of this kind have been proposed as quantum circuits~\cite{huggins2019tensor}. In our coherent variant all seven qubits cross each patch boundary, so the bond dimension can reach $2^7=128$; only the measured variant reduces the link to the eight outcomes of three ancilla qubits. The measured variant reuses qubits after mid-circuit measurement and reset, as in sequential state generation and qubit-reuse compilation~\cite{schon2005sequential,decross2023qubitreuse}. Applying one small circuit to every patch of an image is the idea of quanvolutional networks~\cite{henderson2020quanvolutional}, and quantum convolutional networks have been applied to classical images~\cite{cong2019qcnn,hur2022qcnn}; in both, the parameters are shared across positions. The contribution of this work is therefore not the use of a fixed register or of interleaved loading as such, but what we measure with them: position-specific against shared blocks, a variant with intermediate measurement and reset, an accounting of parameters and hardware resources, and comparisons with classical networks of matched size on image and tabular tasks.
+The circuit also has close relatives outside recurrent models. Data re-uploading classifiers add trainable parameters at a fixed register, down to a single qubit, by loading the input repeatedly with new parameters between the uploads~\cite{perezsalinas2020reuploading,perezsalinas2021onequbit}; here, instead, each feature is loaded once on its own qubit, and the parameters grow because each patch position has its own block. Closest to the coherent variant of our circuit is incremental data uploading~\cite{periyasamy2022incremental}, which loads a downscaled image one line of pixels at a time onto the same ten qubits, interleaves these uploads with variational layers and reads the classes out at the end. Although our circuits are very similar to the circuit given by Periyasamy et al.~\cite{periyasamy2022incremental}, our purpose here is different. We use this circuit to study increased number of parameters and qubit encoding where each feature is mapped into a qubit.
+
+A sequence of site-dependent blocks that pass a register from one step to the next is also the circuit form of a matrix-product state, and tensor-network classifiers of this kind have been proposed as quantum circuits~\cite{huggins2019tensor}. In our coherent variant all seven qubits cross each patch boundary, so the bond dimension can reach $2^7=128$; only the measured variant reduces the link to the eight outcomes of three ancilla qubits. The measured variant reuses qubits after mid-circuit measurement and reset, as in sequential state generation and qubit-reuse compilation~\cite{schon2005sequential,decross2023qubitreuse}. Applying one small circuit to every patch of an image is the idea of quanvolutional networks~\cite{henderson2020quanvolutional}, and quantum convolutional networks have been applied to classical images~\cite{cong2019qcnn,hur2022qcnn}; in both, the parameters are shared across positions. The contribution of this work is therefore not the use of a fixed register or of interleaved loading as such, but what we measure with them: position-specific against shared blocks, a variant with intermediate measurement and reset, an accounting of parameters and hardware resources, and comparisons with classical networks of matched size on image and tabular tasks.
 
 In this paper we hold the encoding, readout and training recipe fixed and vary how many trainable parameters the circuit has and where they sit. Serialization lets the parameter count follow the input while the register stays fixed, and where the parameters are placed turns out to matter as well as how many there are: on the one task with more classes than measured features, parameters spent on a wider readout helped far more than the same number spent on circuit depth. The experiments are organized around two questions. How does accuracy change as parameters are added at a fixed register width and input resolution? And at comparable total parameter counts, how large is the remaining gap to classical networks?
 
@@ -90,29 +93,17 @@ In this paper we hold the encoding, readout and training recipe fixed and vary h
 % Figures and generated tables: python scripts/paper_figures.py (it also prints the per-dataset differences quoted below).
 \section{Results}
 \label{sec:results}
-
-By construction, the serialized circuit can carry as many trainable parameters on seven qubits as a small classical network, here up to about 7\,900; the empirical questions are whether these parameters can be trained and what they buy. We test this with both memory variants of Fig.~\ref{fig:circuit} on MNIST, where the experimental grid is fully controlled, and on twelve further datasets with the same recipe. In brief, the added blocks receive gradient: on the probed batches it is spread evenly over up to 49 patches, and from the near-identity start the variance of a probed local-cost derivative stays of order $10^{-2}$ from five to eleven qubits, whereas from random angles it halves with every added qubit. At a fixed image size, more layers per patch raise the accuracy in most cases. The circuit comes close to an MLP of the same size on most datasets and is ahead of single-upload amplitude encoding on the same qubits on eleven of twelve, but falls behind on two tasks with many classes; on one of them, Letter, parameters added to the readout help where the same number added to the circuit depth does not. Removing the position-specific blocks, the entangling gates or the training of the circuit each costs accuracy.
-
-The sections follow this order: the circuit and why its parameter count can follow the input, the gradients, the effects of parameter count and register size on MNIST, the comparison with classical models of the same size, the twelve further datasets, the readout and where added parameters help most, and controls that remove one part of the circuit at a time.
-
-\subsection{A serialized circuit whose parameters grow with the input}
-\label{sec:res-circuit}
-
-Making a circuit deeper, or wider by adding qubits, adds parameters but tends to make training harder~\cite{mcclean2018barren,wang2020noise,holmes2022connecting}. We hypothesize that the small size of many quantum classifiers is partly a consequence of how they are built, with all parameters in one circuit that acts on all qubits at once, rather than an inherent property of quantum models. In the serialized model, parameters are instead added as further copies of a small block that acts on a fixed register.
-
-The model is a single circuit on a fixed number of qubits, seven in our experiments, that reads its input four features at a time (Fig.~\ref{fig:circuit}). We describe it for images, the running example; Methods (Section~\ref{sec:methods}) gives the gate-level definitions and shows that the same construction applies to general feature vectors. An $H\times W$ image with pixel values in $[0,1]$ is cut into $N=HW/4$ non-overlapping $2\times2$ patches, visited in serpentine order so that consecutive patches are neighbours, and patch $i$ is the vector $\mathbf{x}_i=(x_{i,0},\dots,x_{i,3})$. The circuit has a \emph{system register} of four qubits $s_0,\dots,s_3$ and a \emph{memory register} of three ancilla qubits $a_0,a_1,a_2$. For every patch it applies the encoding $E(x_{i,k})$ of pixel $k$ on its own system qubit $s_k$, then a trainable block $W_i$ on all seven qubits with \emph{its own parameters for every patch position $i$}, and then a trainable block $W_c$, \emph{shared by all patches}, that couples the memory to the system. After the last patch, 14 expectation values, $\langle Z_q\rangle$ and $\langle Z_qZ_{q+1}\rangle$ on a ring of the seven qubits, are mapped to the class scores by a linear layer.
-
 \begin{figure}[t]
   \centering
-  \begin{subfigure}{\textwidth}
+  \begin{subfigure}{\columnwidth}
     \centering
-    \resizebox{0.86\textwidth}{!}{\input{figures/tikz_overview}}
+    \resizebox{1\textwidth}{!}{\input{figures/tikz_overview}}
     \caption{Coherent memory. The same seven qubits are used for every patch. Each pixel $x_{i,k}$ of the $2\times2$ patch $\mathbf{x}_i$ is encoded on its own system qubit $s_k$ (blue) by the single-qubit map $E$ of Eq.~\eqref{eq:encoding}; $W_i$ (green, $L$ layers) has its own trainable parameters; $W_c$ (orange) is shared by all patches and couples the three ancilla qubits to the system qubits; all seven qubits keep their state from one patch to the next; the readout (purple) measures expectation values and applies a linear layer.}
     \label{fig:circuit-coherent}
   \end{subfigure}
 
   \bigskip
-  \begin{subfigure}{\textwidth}
+  \begin{subfigure}{\columnwidth}
     \centering
     \resizebox{\textwidth}{!}{\input{figures/tikz_measured}}
     \caption{Measured memory. The ancillas are measured in the $Z$ basis after every patch and the next patch starts from the measured bits $b=(b_0,b_1,b_2)$ (double lines are classical); the system qubits are discarded and restart in $\lvert0\rangle$. All seven qubits are measured after the last patch.}
@@ -122,15 +113,36 @@ The model is a single circuit on a fixed number of qubits, seven in our experime
   \label{fig:circuit}
 \end{figure}
 
-Serialization is what reconciles a qubit encoding with a small register. The encoding is a sequential angle encoding on data qubits: at each patch step the four features occupy four distinct system qubits, each loaded by three rotations whose angles are trainable functions of $x$, $\sqrt{1-x^2}$ and $x^3$. There is no global vector normalization, so the preprocessed feature values enter the angles directly. The system qubits are then reused for the following patches, so all 196 pixels of a $14\times14$ image are processed sequentially on the same seven-qubit register, whereas a single-upload amplitude encoding on that register holds at most $2^7=128$ normalized values; our amplitude baseline therefore receives the $14\times14$ images shrunk to 121 area-averaged values.
+By construction, the serialized circuit can carry as many trainable parameters on seven qubits as a small classical network, here up to about 7900 instead of hundreds frequently seen in the parameterized circuits of a few qubits; the empirical questions are whether these parameters can be trained and what they buy. We test this with both memory variants of Fig.~\ref{fig:circuit} on MNIST, where the experimental grid is fully controlled, and on twelve further datasets with the same recipe. In brief, the added blocks receive gradient: on the probed batches it is spread evenly over up to 49 patches, and from the near-identity start the variance of a probed local-cost derivative stays of order $10^{-2}$ from five to eleven qubits, whereas from random angles it halves with every added qubit. At a fixed image size, more layers per patch raise the accuracy in most cases. The circuit comes close to an MLP of the same size on most datasets and is ahead of single-upload amplitude encoding on the same qubits on eleven of twelve, but falls behind on two tasks with many classes; on one of them, Letter, parameters added to the readout help where the same number added to the circuit depth does not. Removing the position-specific blocks, the entangling gates or the training of the circuit each costs accuracy. 
 
+The remainder of this section follows the same order and gives the details of the results. Section~\ref{sec:res-circuit} describes the circuit and explains why its parameter count can grow with the input. Section~\ref{sec:res-gradients} analyzes the gradients along the patch sequence. Section~\ref{sec:res-capacity} examines how the parameter count and the register size affect accuracy on MNIST. Section~\ref{sec:res-classical} compares the circuit with classical models of the same size. Section~\ref{sec:res-datasets} reports the twelve further datasets. Section~\ref{sec:res-readout} examines the readout and where added parameters help most. Section~\ref{sec:res-controls} presents controls that remove one part of the circuit at a time.
+\subsection{A serialized circuit whose parameters grow with the input}
+\label{sec:res-circuit}
+
+Making a circuit deeper, or wider by adding qubits, adds parameters but tends to make training harder~\cite{mcclean2018barren,wang2020noise,holmes2022connecting}. We hypothesize that the small size of many quantum classifiers is partly a consequence of how they are built, with all parameters in one circuit that acts on all qubits at once, rather than an inherent property of quantum models. In the serialized model, parameters are instead added as further copies of a small block that acts on a fixed register.
+
+The model is a single circuit on a fixed number of qubits, seven in our experiments, that reads its input four features at a time (two different versions are depicted in Fig.~\ref{fig:circuit}). Although we describe it for images with the MNIST data as our running example; as explained in Methods (Section~\ref{sec:methods}) with the gate-level definitions, the same construction can be applied to general feature vectors including non-image datasets. 
+
+For the images, the main idea is that an $H\times W$ image with pixel values in $[0,1]$ is cut into $N=HW/4$ non-overlapping $2\times2$ patches, visited in serpentine order so that consecutive patches are neighbours, and patch $i$ is the vector $\mathbf{x}_i=(x_{i,0},\dots,x_{i,3})$. Note that as mentioned earlier, a similar circuit approach is also used by Periyasamy et al. ~\cite{periyasamy2022incremental} as incremental data uploading model for images. However, our purpose is different as we focus on increasing the number of parameters and qubit encoding of the features. 
+
+Our example circuit has a \emph{system register} of four qubits $s_0,\dots,s_3$ and a \emph{memory register} of three ancilla qubits $a_0,a_1,a_2$. For every patch it applies the encoding $E(x_{i,k})$ of pixel $k$ on its own system qubit $s_k$, then a trainable block $W_i$ on all seven qubits with \emph{its own parameters for every patch position $i$}, and then a trainable block $W_c$, \emph{shared by all patches}, that couples the memory to the system. After the last patch, 14 expectation values, $\langle Z_q\rangle$ and $\langle Z_qZ_{q+1}\rangle$ on a ring of the seven qubits, are mapped to the class scores by a linear layer.
+
+
+Serialization is what reconciles a qubit encoding with a small register. The encoding is a sequential angle encoding on data qubits: at each patch step the four features occupy four distinct system qubits, each loaded by three rotations whose angles are trainable functions of $x$, $\sqrt{1-x^2}$ and $x^3$. There is no global vector normalization, so the preprocessed feature values enter the angles directly. The system qubits are then reused for the following patches, so all 196 pixels of a $14\times14$ image in the MNIST data are processed sequentially on the same seven-qubit register, whereas a single-upload amplitude encoding on that register holds at most $2^7=128$ normalized values; our amplitude baseline therefore receives the $14\times14$ images shrunk to 121 area-averaged values.
+
+\subsubsection{Parameter count and their independency}
 Because nothing is shared between $W_i$ and $W_j$ for $i\neq j$, which is what distinguishes the circuit from a recurrent quantum cell that reuses one transformation at every step, the number of trainable parameters,
 \begin{equation}
   P_{\mathrm{Q}} = \underbrace{N\,L\,(6n-3)}_{W_1,\dots,W_N}+\underbrace{51}_{W_c}+\underbrace{24}_{E}+\underbrace{15k}_{\text{readout}}
   \label{eq:params}
 \end{equation}
-for $N$ patches, $L$ layers per block, $n=7$ qubits and $k$ classes, grows linearly with the size of the input while the number of qubits and the depth per patch stay fixed. For ten MNIST classes this gives 1\,473 and 2\,721 parameters at $8\times8$ ($N=16$, $L=2$ and $4$) and 4\,047 and 7\,869 at $14\times14$ ($N=49$), the size of small classical networks. Only a small part of the total sits in the classical readout: for 49 patches, $L=4$ and ten classes, 7\,719 of the 7\,869 parameters are in the circuit and the encoding and 150 in the linear layer. In a probe with four patches, about 82--92\% of the circuit and encoding parameters are independent directions at a random point, because of the usual redundancy of Euler-angle rotation layers (Methods). A circuit that loads the whole input once as an amplitude vector, as our baseline does, has instead $39D+15k$ parameters on seven qubits for $D$ layers after the upload. Increasing $D$ adds parameters, but all of them act after the complete input has been prepared. In the serialized circuit, $39L$ parameters are attached to each successive patch, besides the 75 shared parameters of $W_c$ and the encoding and the $15k$ of the readout, and with 49 patches and $L=4$ the coherent circuit executes 196 position-specific layers besides the shared blocks. Both models thus spend depth to use more parameters; they differ in where the parameters act relative to the data. A circuit can also add parameters by re-uploading the input with new parameters between the uploads~\cite{perezsalinas2020reuploading}. The growth is a growth in parameters only; the total coherent depth, the simulation cost and, for the measured variant, the number of circuit executions still grow with $N$. The entanglement is local (nearest-neighbour controlled rotations inside a seven-qubit block and memory--system couplings) and all angles start close to the identity, in the spirit of identity-block initialization~\cite{grant2019initialization}, so adding parameters means adding patches or layers of the same small block, not building a deeper random circuit on more qubits, which is the setting in which barren plateaus are expected~\cite{mcclean2018barren}.
+for $N$ patches, $L$ layers per block, $n=7$ qubits and $k$ classes, grows linearly with the size of the input while the number of qubits and the depth per patch stay fixed. 
 
+For ten MNIST classes this gives 1\,473 and 2\,721 parameters at $8\times8$ ($N=16$, $L=2$ and $4$) and 4\,047 and 7\,869 at $14\times14$ ($N=49$), the size of small classical networks. Note that most of these parameters are on the quantum circuits and nly a small part of the total sits in the classical readout: for 49 patches, $L=4$ and ten classes, 7\,719 of the 7\,869 parameters are in the circuit and the encoding and 150 in the linear layer. 
+
+Furthermore, in a probe with four patches, we observe that about 82--92\% of the circuit and encoding parameters are independent directions at a random point, because of the usual redundancy of Euler-angle rotation layers (as explained in Methods). A circuit that loads the whole input once as an amplitude vector, as our baseline does, has instead $39D+15k$ parameters on seven qubits for $D$ layers after the upload. Increasing $D$ adds parameters, but all of them act after the complete input has been prepared. In the serialized circuit, $39L$ parameters are attached to each successive patch, besides the 75 shared parameters of $W_c$ and the encoding and the $15k$ of the readout, and with 49 patches and $L=4$ the coherent circuit executes 196 position-specific layers besides the shared blocks. Both models thus spend depth to use more parameters; they differ in where the parameters act relative to the data. A circuit can also add parameters by re-uploading the input with new parameters between the uploads~\cite{perezsalinas2020reuploading,periyasamy2022incremental}. The growth is a growth in parameters only; the total coherent depth, the simulation cost and, for the measured variant, the number of circuit executions still grow with $N$. The entanglement is local (nearest-neighbour controlled rotations inside a seven-qubit block and memory--system couplings) and all angles start close to the identity, in the spirit of identity-block initialization~\cite{grant2019initialization}, so adding parameters means adding patches or layers of the same small block, not building a deeper random circuit on more qubits, which is the setting in which barren plateaus are expected~\cite{mcclean2018barren}.
+
+\subsubsection{Carrying information between patches}
 We study two ways of carrying information from one patch to the next. In the \emph{coherent} variant all qubits keep their state through the whole input, which on hardware requires coherence over all patches. In the \emph{measured} variant every patch is a short fresh circuit: the system qubits start in $\lvert0\rangle$, the ancillas are measured in the $Z$ basis after the patch, and the next patch starts from the measured bits. Only three classical bits, one of $2^3=8$ states, connect consecutive patches, and the depth that must stay coherent is that of one patch, which matches hardware with mid-circuit measurement and reset. Seen from the readout, the measured variant is a stochastic finite-state machine, an input-driven hidden Markov model over eight states whose transition probabilities are computed by the circuit of each patch; the coherent variant carries a seven-qubit quantum state instead. Both variants have the same encoding, blocks and parameter count, but they differ in two ways at every patch boundary: the measured variant resets the four system qubits and replaces the three ancilla qubits by their measured bits, whereas the coherent variant keeps all seven qubits. Comparing them measures the effect of what crosses the boundary, without separating these two changes.
 
 Encoding, readout and training are the same in every main experiment. What varies is the number of parameters (through $L$ and $N$), the register size (through amplitude-encoding baselines on four and seven qubits, which also change how much of the input can be loaded and how many readout features there are) and the memory. Every circuit and every classical network is trained for 100 epochs with the same optimizer, and we report the final epoch as the mean and standard deviation over three seeds (Methods).
@@ -142,7 +154,7 @@ Because every patch adds its own block, a natural concern is that the gradient w
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_gradients.pdf}
+  \includegraphics[width=\columnwidth]{figures/fig_gradients.pdf}
   \caption{Trainability diagnostics, MNIST with ten classes and $L=4$ (lines: geometric mean over three seeds; bands: minimum to maximum; blue and green: coherent memory with 16 and 49 patches, orange and violet: measured memory with 16 and 49 patches). \textbf{a} Whole-model gradient norm before clipping (threshold 5), averaged over the batches of each epoch. \textbf{b, c} Gradient norm of each position-specific block $W_i$ on the first batch of epoch 1 and of epoch 100, divided by its mean over the patches, against the relative position $i/N$ of the patch in the sequence (16 patches at $8\times8$, 49 at $14\times14$). These values are read after clipping, which rescales all patches of a batch alike and therefore leaves the plotted ratios unchanged.}
   \label{fig:gradients}
 \end{figure}
@@ -157,7 +169,7 @@ The register of the serialized circuit grows through its memory. We drew the unt
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_gradvar.pdf}
+  \includegraphics[width=\columnwidth]{figures/fig_gradvar.pdf}
   \caption{Variance of the gradient over 200 random initializations of the untrained serialized circuit, against the number of qubits $n$ (four system qubits and $n-4$ memory qubits; $L=4$, coherent memory, the same 16 random inputs for every draw). The derivative is taken with respect to the $R_Y$ angle of the first $\mathrm{Rot}$ on $s_0$ in the first block $W_1$. Blue: all angles from $\mathcal{N}(0,0.08^2)$ as in the training runs; orange: block angles uniform in $[-\pi,\pi)$. Solid: $N=16$ patches; dashed: $N=4$. Dotted: a line proportional to $2^{-n}$. \textbf{a} Local cost $\langle Z_{s_0}\rangle$. \textbf{b} Global cost $\langle Z^{\otimes n}\rangle$.}
   \label{fig:gradvar}
 \end{figure}
@@ -169,7 +181,7 @@ Given these gradients, we ask what the added parameters buy. The cleanest compar
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.78\textwidth]{figures/fig_capacity.pdf}
+  \includegraphics[width=1\columnwidth]{figures/fig_capacity.pdf}
   \caption{Test accuracy against the number of trainable parameters on MNIST (mean $\pm$ standard deviation over three seeds). Solid: serialized circuit on 7 qubits with coherent (blue) and measured (orange) memory; each segment joins $L=2$ and $L=4$ at one image size (open markers: $8\times8$, 16 patches; filled: $14\times14$, 49 patches). Segments are not joined across image sizes, because a larger image also changes the input and the initial encoding scale. Dashed: single-upload amplitude-encoding circuits on 7 and on 4 qubits for $14\times14$ inputs (shrunk to $11\times11$ and $4\times4$) with $L=2,4,8$ layers of the same block, all of whose parameters act after the input has been loaded. At a fixed input, accuracy rises with the parameter count in most cases, and the amplitude circuits do better on 7 than on 4 qubits except on 3 vs.\ 5, where the two are close.}
   \label{fig:capacity}
 \end{figure}
@@ -187,7 +199,7 @@ To put these numbers in context we compare the circuit with a one-hidden-layer M
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.78\textwidth]{figures/fig_classical.pdf}
+  \includegraphics[width=1\columnwidth]{figures/fig_classical.pdf}
   \caption{MNIST: serialized circuit (coherent and measured memory) against classical models with approximately the same number of parameters (MLP and CNN, sized to the circuit to within 2.5\% and 7.8\%; the parameter count of the circuit is printed under each group) and against logistic regression (which has its own, smaller size). Test accuracy, mean $\pm$ standard deviation over three seeds.}
   \label{fig:classical}
 \end{figure}
@@ -201,7 +213,7 @@ To see whether these findings carry over, we fixed the architecture and training
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.8\textwidth]{figures/fig_bench.pdf}
+  \includegraphics[width=1\columnwidth]{figures/fig_bench.pdf}
   \caption{Test accuracy on the twelve further datasets, relative to the one-hidden-layer MLP sized to the coherent circuit (zero line; within 1.1\% of its parameter count); the shaded band is $\pm2.5$ points. Datasets are ordered by the difference between the coherent circuit and the MLP; all accuracies are in Supplementary Table~\ref{tab:bench}. \textbf{a} Single models: the serialized circuit (blue circles: coherent memory; orange squares: measured memory) and single-upload amplitude encoding on the same seven qubits, with the depth of higher validation accuracy (green triangles; 186 to 702 parameters, fewer than the circuit). The three-basis readout, whose larger linear head has more parameters than the MLP of the zero line, is reported in Table~\ref{tab:readout}. \textbf{b} Gradient-boosted trees, an ensemble built in 300 boosting iterations, shown on its own axis as a reference; boosting can be applied to the circuit as well (Discussion).}
   \label{fig:bench}
 \end{figure}
@@ -223,35 +235,41 @@ The largest remaining gaps are on Letter and Kuzushiji-MNIST, but they look diff
 
 On Letter the test accuracy rises by 8.9 points. The wider readout also enlarges the linear layer, so Table~\ref{tab:letter} compares where added parameters help on Letter at nearly equal budgets. Spending 728 more parameters on the linear readout of 42 observables raised the accuracy by 8.9 points, whereas spending 780 more on circuit depth ($L=9$, the same 14 observables) raised it by 0.9 points. The training accuracy moves in the same way, so the gain is in what the model can fit and not only in how it generalizes. As a control, a small MLP head on the 14 observables, trained end to end with the circuit, brought it within 2.2 points of a classical MLP of the same total size. Among the variants tested, the output stage was the most effective place to add capacity. On every other dataset the three-basis readout changes the accuracy by about a point at most, comparable to the spread over seeds. MLPs re-sized to the 42-feature circuit gain on Letter as well, so the ranking against classical models does not change. On hardware the $X$ and $Y$ terms require two further measurement settings; at equal shots per setting the readout then needs three times the shots, while the circuit itself is unchanged.
 
-\begin{table}[t]
+\begin{table*}[t]
   \centering
   \caption{Readout in three Pauli bases. Test accuracy (\%), mean $\pm$ standard deviation over three seeds, parameters in brackets; circuit with coherent memory and $L=4$. The MLP is re-sized to the parameter count of the 42-feature circuit. The best mean of each row is in bold. The depth control on Letter is in Table~\ref{tab:letter}.}
   \label{tab:readout}
+  %\resizebox{\columnwidth}{!}{
   \footnotesize
   \input{tables/readout_results}
-\end{table}
+ % }
+\end{table*}
 
-\begin{table}[t]
+\begin{table*}[t]
   \centering
   \caption{Where added parameters help on Letter (26 classes). The circuit with coherent memory and its original readout (first row) against a deeper circuit, a wider readout and a non-linear head; measured observables are the expectation values passed to the classical head. The circuit is retrained end to end in every row. Test accuracy (\%), mean $\pm$ standard deviation over three seeds; change: difference from the first row, computed from unrounded means. Each variant except the deeper circuit is compared with a one-hidden-layer MLP of the same total size; the better mean of each comparison is in bold. Gradient-boosted trees reach $95.3\pm0.1$.}
   \label{tab:letter}
+  %\resizebox{\columnwidth}{!}{
   \footnotesize
   \input{tables/letter_variants}
-\end{table}
+  %}
+\end{table*}
 
 \subsection{Controls that remove one part of the circuit}
 \label{sec:res-controls}
 
 The comparisons so far do not show which parts of the circuit produce its accuracy. We therefore changed one part of the coherent $L=4$ circuit at a time, with the rest of the recipe fixed, on six tabular sets and on MNIST $8\times8$ with 3 vs.\ 5 and with ten classes (Table~\ref{tab:controls}; Methods). Changes are compared seed by seed with the main runs.
 
-\begin{table}[t]
+\begin{table*}[t]
   \centering
   \caption{Controls of the coherent circuit with $L=4$. Test accuracy (\%), mean $\pm$ standard deviation over three seeds; $k$ classes, $N$ patches. Shared, same depth: one block $W$ with $L$ layers reused at every patch, so the circuit executes the same $NL$ block layers with $N$ times fewer block parameters. Shared, same parameters: one block with $NL$ layers reused at every patch, which restores the parameter count but executes $N^2L$ block layers; run on the sets with four to six patches. Product gates: every $\mathrm{CRot}$ replaced by a $\mathrm{Rot}$ on its target with the same angles, so that the state stays a product state; the nominal parameter count is unchanged, but consecutive rotations on one qubit combine. Frozen random: block angles drawn uniformly from $[-\pi,\pi)$ instead of near the identity and frozen, encoding at its initial values, only the linear head trained. Feature order: change of the test accuracy, seed 42, for three random orders of the tabular features against the file order.}
   \label{tab:controls}
+  %\setlength{\tabcolsep}{4pt}
+  %\resizebox{\columnwidth}{!}{
   \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \resizebox{\textwidth}{!}{\input{tables/review_controls}}
-\end{table}
+  \input{tables/review_controls}
+  %}
+\end{table*}
 
 \paragraph{Position-specific blocks.}
 Sharing one block across all patches at the same depth, as a recurrent quantum cell does, lowers the mean accuracy on all eight tasks. The loss is marginal on Waveform and Dry Bean, a few points on Landsat, Spambase, Wall-Following and MNIST 3 vs.\ 5, and large on the two tasks with many classes, Letter and MNIST with ten classes. This shared circuit also has $N$ times fewer block parameters, so on the four sets with four to six patches we also shared a block $N$ times deeper, which has the parameter count of the original circuit but executes $N^2L$ block layers. It recovers the loss on Waveform, where it is even slightly ahead, and on Dry Bean, part of it on Letter and little of it on Wall-Following. On Letter and Wall-Following, position-specific parameters therefore helped under the tested schedule, beyond what the same number of shared parameters gave.
@@ -295,96 +313,7 @@ The hardware cost also grows with the input. With 49 patches and $L=4$ the coher
 
 The serialized circuit separates two resources that are usually tied together in QML models, the number of qubits and the number of parameters, and it makes comparisons with classical models of the same size straightforward. The most direct next steps are trained models with more memory qubits, re-uploading of the features, a choice of the feature order, and the serialized circuit under the protocol of Bowles et al. Beyond these, boosted ensembles of small circuits, wider readouts for tasks with many classes, and runs on hardware with mid-circuit measurement, where the measured variant needs only seven qubits and the coherence time of a single patch, would test how far the approach carries.
 
-%\input{method} 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
-% Methods section. Included from main.tex with \input{method}.
-% Numbers: the MNIST grid (96 runs) and the twelve further datasets (reports/bench.md); figures and generated tables by
-% `python scripts/paper_figures.py`.
-\section{Methods}
-\label{sec:methods}
 
-\subsection{Circuit}
-\label{sec:meth-circuit}
-
-The circuit uses only parameterized gates ($R_Y$, $R_Z$, $R_X$, $\mathrm{Rot}$ and $\mathrm{CRot}$; no CNOT or CZ). We describe in turn the encoding of a feature, the trainable blocks, the readout and the measured variant, and then count the parameters.
-
-\paragraph{Encoding.}
-Each feature $x\in[0,1]$ is loaded on its own system qubit by three rotations,
-\begin{equation}
-  E(x)=R_X\!\big(\pi(s_3x^{3}+o_3)\big)\,R_Z\!\big(\pi(s_2\sqrt{1-x^{2}}+o_2)\big)\,R_Y\!\big(\pi(s_1x+o_1)\big),
-  \label{eq:encoding}
-\end{equation}
-with trainable scales $s_g$ and offsets $o_g$ for each of the four system qubits (24 parameters shared by all patches). The scales start at about $\min(1,16/N)$, i.e.\ $1$ for $8\times8$ images and the tabular sets and $1/3$ for 49 patches, so that the total angle accumulated over the patches stays in a comparable range. There is no amplitude encoding and no global vector normalization; the preprocessed feature values (clipped and scaled to $[0,1]$ for the tabular sets) enter the rotation angles directly. The rotations act on the current state of the qubit, so each feature is loaded once and not re-uploaded in many places. Because the three maps place different non-linear functions of the feature inside the angles, the response of the circuit is still trigonometric in these angles but is not a single sinusoid of $x$.
-
-\paragraph{Blocks.}
-With $\mathrm{Rot}(\phi,\theta,\omega)=R_Z(\omega)R_Y(\theta)R_Z(\phi)$ and $\mathrm{CRot}$ its controlled version (three angles each), every gate has trainable angles. $W_i$ repeats $L$ times a layer of one $\mathrm{Rot}$ on each of the seven qubits followed by a chain $\mathrm{CRot}(q\!\to\!q{+}1)$ over $s_0,\dots,s_3,a_0,a_1,a_2$: $39$ parameters per layer, $39L$ per patch. $W_c$ applies a $\mathrm{Rot}$ on each ancilla, a $\mathrm{CRot}$ chain over the ancillas and a $\mathrm{CRot}$ from every ancilla to every system qubit ($51$ parameters), so the memory interacts with all four features of every patch. All angles start from $\mathcal{N}(0,0.08^2)$, i.e.\ close to the identity. Supplementary Fig.~\ref{fig:onepatch} shows the gates of one patch. In the coherent variant the state before the readout is $W_cW_N\mathcal{E}(\mathbf{x}_N)\cdots W_cW_1\mathcal{E}(\mathbf{x}_1)\lvert0\rangle^{\otimes7}$ with $\mathcal{E}(\mathbf{x}_i)=\bigotimes_{k=0}^{3}E(x_{i,k})$ acting on the system register.
-
-\paragraph{Readout.}
-After the last patch we measure $\langle Z_q\rangle$ on the seven qubits and $\langle Z_qZ_{q+1}\rangle$ on the ring of seven qubits, a feature vector $f\in[-1,1]^{14}$, and use $\mathrm{logits}=Af+b$ with the cross-entropy loss. The two-qubit terms expose pairwise correlations created by the entangling gates. Encoding and readout are design choices of the architecture and are kept fixed in all main experiments; in preliminary 3-vs-5 screens on MNIST, $Z$, $ZZ$ and $Z{+}ZZ$ readouts differed by less than the seed-to-seed variation. The three-basis readout of Table~\ref{tab:readout} adds $\langle X_q\rangle$, $\langle X_qX_{q+1}\rangle$, $\langle Y_q\rangle$ and $\langle Y_qY_{q+1}\rangle$ of the same final state (42 features).
-
-\paragraph{Measured memory.}
-In the measured variant the system qubits are reloaded and the ancilla register is classical after each measurement, so the ancilla outcomes form a Markov chain over $2^3=8$ states; every input starts from $\lvert000\rangle$. We simulate it exactly and differentiably: for each of the 8 possible previous outcomes the circuit of one patch is simulated and gives the distribution of the next outcome, the distributions are chained over the patches, and the readout after the last patch is averaged over the final distribution. This agrees with a density-matrix simulation of the measurements and resets (checked in the test suite) and avoids the memory cost of simulating seven-qubit density matrices. It costs about 4--5 times as much as the coherent simulation. The 12 ancilla-to-system controlled rotations at the end of $W_c$ do not change the outcome distribution of a patch that is followed by another one (Discussion); the simulation applies them in every patch, and their parameters affect the model only through the last patch.
-
-\paragraph{Parameter count and redundancy.}
-Eq.~\eqref{eq:params} counts $N L(6n-3)$ parameters in $W_1,\dots,W_N$, $51$ in $W_c$, $24$ in the encoding and $15k$ in the linear readout. Not all of them are independent directions. In a probe with 4 patches and 64 random inputs, the rank of the Jacobian of the 14 readout features with respect to the circuit and encoding parameters, the linear head excluded, at a random point (angles drawn with standard deviation 0.5; singular values above $10^{-8}$ times the largest) is 92\%, 86\% and 82\% of their number for $1$, $2$ and $4$ layers. This is the usual Euler-angle redundancy of rotation layers (for example, the first $R_Z$ of the first $\mathrm{Rot}$ on an ancilla that is still in $\lvert0\rangle$ acts trivially), so Eq.~\eqref{eq:params} slightly overstates the number of free directions.
-
-\paragraph{General feature vectors.}
-Nothing in the construction is specific to images. A sample $z\in\mathbb{R}^d$ is cut into $N=\lceil d/4\rceil$ consecutive chunks of four features, the last one padded with zeros, and chunk $i$ takes the role of patch $\mathbf{x}_i$, one feature per system qubit. Only $N$ and the number of classes $k$ change; the register stays at seven qubits.
-
-\subsection{MNIST experiments}
-\label{sec:meth-mnist}
-
-MNIST digits~\cite{lecun1998mnist} are downsampled to $8\times8$ ($N=16$) and $14\times14$ ($N=49$) by area averaging. The tasks are 3 vs.\ 5, 4 vs.\ 9, the four classes 0--3 and all ten classes, with 1\,000 training and 200 validation images per class (disjoint draws from the MNIST training set; validation is used only for monitoring and for the learning rate of the classical models) and the full MNIST test set of the chosen digits. The serialized circuit is run with $L\in\{2,4\}$ and both memory variants, three seeds each (96 runs). At $28\times28$ the serialized circuit was only screened (Supplementary Note~\ref{sec:supp-28}).
-
-\paragraph{Classical baselines.}
-We compare with a one-hidden-layer MLP and a small CNN (two $3\times3$ convolution, ReLU and max-pooling blocks, global average pooling and a linear layer), each sized to the parameter count of the circuit with $L=2$ and with $L=4$ at each image size, and with logistic regression as a small reference. The MLP is sized through its number of hidden units and the CNN through its number of channels, so the counts match only approximately: to within 2.5\% for the MLPs and 7.8\% for the CNNs (Supplementary Table~\ref{tab:params}).
-
-\paragraph{Amplitude-encoding baseline.}
-The amplitude-encoding circuits have no serialization: the whole image is loaded as a normalized amplitude vector on 4 or on 7 qubits (images larger than $2^n$ values are shrunk first: $4\times4$ on 4 qubits, $11\times11$ on 7 qubits), followed by layers of the same $\mathrm{Rot}$/$\mathrm{CRot}$-chain block and the same readout, so their parameter count does not grow with the image. On seven qubits this compares single-upload amplitude encoding with sequential angle encoding on the same register. In the seven-qubit amplitude model, increasing the depth adds variational gates after the complete input has been prepared, $39D+15k$ parameters for $D$ layers (the $L$ of the amplitude baselines in the tables and figures) and $k$ classes; in the serialized model, each new patch is followed by independently parameterized gates. We evaluated amplitude depths of 2, 4 and 8 on MNIST and of 4 and 8 on the further datasets. For ten classes, matching the largest serialized budget of 7\,869 parameters would require 198 post-encoding layers (7\,872 parameters). Such a deeply repeated single-upload circuit raises a separate optimization question: even a poor result with the fixed 100-epoch recipe would leave open what a schedule or initialization tuned for that depth could achieve. Barren-plateau results concern specified circuit ensembles, costs and scaling regimes~\cite{mcclean2018barren,cerezo2021costbp}, and benchmarks report dataset-dependent effects of adding layers~\cite{bowles2024better}, so neither settles the outcome for this classifier. Our depth sweep therefore measures the reported architectures under the stated training schedule; the equal-budget comparisons are those with the classical networks.
-
-One property holds at any depth. Let $\hat{x}$ be the normalized amplitude vector, $U$ the trained circuit after loading and $O_j$ the readout observables. With the linear head, class $c$ has the score $\hat{x}^\dagger A_c\hat{x}+b_c$ with $A_c=U^\dagger\big(\sum_j w_{cj}O_j\big)U$. Additional layers change the quadratic form and can raise the accuracy, but at any depth the score stays quadratic in the normalized amplitudes, and inputs with the same normalized vector, such as an input and any positive multiple of it, receive identical predictions. This is an architectural reason to study interleaved loading, not a prediction of when a particular optimizer converges.
-
-\paragraph{What each comparison tests.}
-Each comparison has its own purpose, and they differ in total parameter count, circuit depth and the input presented to the model. Changing $L$ at a fixed image size changes the number of parameters and the depth per patch, with the same input, encoding scale and number of patches. Changing the image size from $8\times8$ to $14\times14$ adds patches, and thereby parameters and depth, at the same seven qubits, but also changes the pixels and the initial encoding scale. The MLPs and CNNs test similar total trainable budgets on the same preprocessed inputs; approximately equal parameter counts do not imply equal capacity. The amplitude-encoding circuits test whole-vector loading on the same register, or on a smaller one, under the same training recipe; on seven qubits they receive all 64 pixels of an $8\times8$ image but only 121 area-averaged values of a $14\times14$ one, against 196 pixels for the serialized circuit, and have at most 462 parameters. Their 4- and 7-qubit versions change the register size with the block, readout form and training fixed, but they also change how much of the input can be loaded and how many readout features there are. Coherent against measured memory changes what crosses each patch boundary: all seven qubits, or three measured bits with the four system qubits reset.
-
-\subsection{Further datasets}
-\label{sec:meth-datasets}
-
-\paragraph{Data.}
-Supplementary Table~\ref{tab:datasets} lists the datasets with their sources, the tabular ones from the UCI Machine Learning Repository~\cite{uci}. Tabular sets use a fixed stratified test set (20\% of the data, at most 10\,000 examples, independent of the seed), a validation set of 10\% of the rest (at most 2\,000, monitoring only) and the remaining examples, at most 10\,000, for training; the seed changes the training and validation draw and the initial angles. Features are clipped to the 1st--99th percentile of the training split and scaled to $[0,1]$ with training-split statistics. The serialization order is the file order (Wall-Following: sensors in circular order; Covertype: 10 quantitative, 4 wilderness and 40 soil indicators) and was not tuned. Categorical codes of Credit Default are kept as numbers. Image sets are resized to $14\times14$ by area averaging; Fashion-MNIST and Kuzushiji-MNIST use 1\,000 training and 200 validation images per class, BloodMNIST a balanced draw of at most 1\,250 and 250 images per class from its official splits, converted to grayscale. Fashion-MNIST~\cite{xiao2017fashion}, Kuzushiji-MNIST~\cite{clanuwat2018kmnist} and the two MedMNIST sets~\cite{yang2023medmnist}, whose underlying data are described in~\cite{acevedo2020blood,kermany2018pneumonia}, are used in their standard form. The Kuzushiji-MNIST copy is \texttt{tanganke/kmnist} on Hugging Face, checked against the published sizes.
-
-\paragraph{Models.}
-The circuit uses the fixed configuration of the MNIST experiments (coherent memory, $L=4$, $Z$ and $ZZ$ readout, linear head); the only dataset-dependent setting is the initial encoding scale $\min(1,16/N)$. Measured memory was run on the eight tabular sets; on the 49-patch image sets it would take days per run. The classical baselines are logistic regression, the one-hidden-layer MLP and, for images, the small CNN, both sized to the parameter count of the circuit on the same dataset (the counts agree to within $1.1\%$ for the MLPs and $2.9\%$ for the CNNs, Supplementary Table~\ref{tab:params}, so the comparison is approximately parameter-matched; equal parameter counts do not imply equal capacity). As an ensemble reference we add gradient boosting~\cite{friedman2001boosting} through scikit-learn's \texttt{HistGradientBoostingClassifier}~\cite{pedregosa2011sklearn} (300 boosting iterations without early stopping, learning rate 0.1, L2 regularization 1.0, not tuned; without the L2 term two of three Covertype seeds diverged, and the setting was fixed without looking at test accuracy). The amplitude-encoding baseline loads the whole example as the amplitude vector of 7 qubits (tabular vectors zero-padded to 128 values, images shrunk to $11\times11$), followed by $L=4$ or $8$ layers of the same block and the same readout ($39L+15k$ parameters, 186 to 702 across the reported configurations); the depth with the higher mean validation accuracy is reported in the comparisons.
-
-\paragraph{Readout and head experiments.}
-The three-basis readout (Table~\ref{tab:readout}) changes only the measured quantities of the coherent $L=4$ circuit. Its capacity control uses the $Z$ and $ZZ$ readout with $L=9$, which has about the parameter count of the 42-feature model on Letter. The MLPs and the MNIST CNN of Table~\ref{tab:readout} are re-sized to the parameter count of the 42-feature circuit. In a single further experiment on Letter, the linear head was replaced by a one-hidden-layer MLP head with 64 units on the 14 features (3\,349 parameters in total), trained end to end together with the circuit and compared with a classical MLP of the same size (Table~\ref{tab:letter}).
-
-\subsection{Controls and gradient statistics}
-\label{sec:meth-controls}
-
-\paragraph{Circuit controls.}
-The controls of Table~\ref{tab:controls} change one setting of the coherent circuit with $L=4$ and keep the data, encoding, readout, initialization and training of the main runs. They were run on Waveform, Wall-Following, Letter, Dry Bean, Landsat and Spambase, the tabular sets with at most 15 patches and three or more classes or a clear gap to the MLP, and on MNIST $8\times8$ with 3 vs.\ 5 and ten classes, with seeds 42, 43 and 44. Shared blocks use one $W$ for all patches ($39L$ block parameters instead of $39LN$, the same $NL$ executed block layers); the parameter-matched shared block has $NL$ layers, so it executes $N^2L$ block layers, and was run on the four sets with four to six patches, where it stays affordable. In the product-gate control every $\mathrm{CRot}(\phi,\theta,\omega)$ of $W_i$ and $W_c$ is replaced by $\mathrm{Rot}(\phi,\theta,\omega)$ on its target qubit, so the parameter count is unchanged and the state is a product state at every step. In the frozen control the angles of $W_i$ and $W_c$ are drawn uniformly from $[-\pi,\pi)$, the encoding keeps its initial scales and offsets, and only the linear head is trained, with the same optimizer and learning rate. For the feature-order control the tabular features are permuted with one of three fixed random permutations before the padding and the grouping into patches, for seed 42 only. The comparisons are paired by seed with the main runs.
-
-\paragraph{Classical models with the structure of the circuit.}
-These models read the same patches $\mathbf{x}_1,\dots,\mathbf{x}_N\in[0,1]^4$ as the circuit and have their own parameters at every position. The recurrent network computes $h_t=\tanh(A_th_{t-1}+B_t\mathbf{x}_t+c_t)$ from $h_0=0$ and applies a linear layer to $h_N$; its hidden size is chosen so that the parameter count is closest to that of the circuit. The matrix-product-state classifier maps every feature to $(\cos\frac{\pi x}{2},\sin\frac{\pi x}{2})$, contracts it with its own tensor of shape $(2,D,D)$, initialized near the identity, carries a normalized boundary vector from feature to feature and applies a linear layer to the last one; $D$ is chosen like the hidden size. The hidden Markov model has eight states, the number of outcomes of the three memory qubits: from state $0$, $p_t=p_{t-1}P_t(\mathbf{x}_t)$ with rows $P_t(\mathbf{x})[s,\cdot]=\mathrm{softmax}(U_t[s]\mathbf{x}+c_t[s])$, and a linear layer reads $p_N$ together with the last patch, as the readout of the measured circuit sees the last patch through the system qubits. The models are trained with the recipe of the classical baselines, three seeds and three learning rates, of which the one with the best mean validation accuracy is reported.
-
-\paragraph{Paired tests.}
-For the McNemar tests seed 42 of the circuit and of the MLP (at its selected learning rate) was rerun on the eight tabular sets with the test predictions stored; the reruns reproduce the accuracies of the original runs to within $0.1$ points. The test is the exact two-sided binomial test on the examples that exactly one of the two models classifies correctly. With one paired seed per set these tests are exploratory; we report the unadjusted $p$ values, the values after a Holm correction over the eight sets and a Wald 95\% interval for the paired difference in accuracy (Supplementary Table~\ref{tab:paired}). No test predictions were stored for the image sets.
-
-\paragraph{Gradient variance.}
-For Fig.~\ref{fig:gradvar} the coherent circuit with $L=4$ and $n_\mathrm{mem}=1,\dots,7$ memory qubits ($n=5,\dots,11$) was drawn 200 times for each setting (initialization seeds 1000--1199) and evaluated, without training and without the linear head, on the same 16 inputs drawn uniformly from $[0,1]^{N\times4}$. The local cost is the batch mean of $\langle Z_{s_0}\rangle$ and the global cost the batch mean of $\langle\prod_qZ_q\rangle$ over all $n$ qubits. The derivative is taken with respect to the second angle ($\theta$) of the first $\mathrm{Rot}$ on $s_0$ in the first layer of $W_1$, and of $W_N$ for the last block, by backpropagation. Near-identity draws use the initialization of the training runs; uniform draws replace the angles of $W_i$ and $W_c$ by uniform draws from $[-\pi,\pi)$.
-
-\subsection{Training and implementation}
-\label{sec:meth-training}
-
-Every circuit and every torch model (logistic regression, MLP, CNN and the classical models with the structure of the circuit) is trained for 100 epochs with Adam~\cite{kingma2014adam} (learning rate $0.01$ for the circuits, cosine decay to 5\% of the initial value), batch size 256 and gradient-norm clipping at 5, with no early stopping: the accuracy at the final epoch is reported, as the mean and sample standard deviation over seeds 42, 43 and 44. Gradient boosting instead runs 300 boosting iterations. Two settings are selected on validation data, never on test accuracy: the learning rate of the classical torch models (0.001, 0.003 or 0.01, by mean validation accuracy) and, on the twelve further datasets, the depth of the amplitude-encoding baseline (4 or 8 layers). On the twelve further datasets the best-validation checkpoint (of ten, at epochs $10,20,\dots,100$) differs from the last epoch by at most 0.4 points for the circuit except on Spambase (1.0 point lower at the best-validation checkpoint), and by at most 1.5 points anywhere, so the conclusions do not depend on this choice.
-
-The circuit is simulated with PennyLane~\cite{bergholm2018pennylane} on \texttt{default.qubit} with backpropagation and batched parameter broadcasting through the PyTorch interface~\cite{paszke2019pytorch}; \texttt{lightning.qubit} with adjoint differentiation is supported for the coherent variant but is slower for seven qubits. The test suite checks the parameter count, the gate set, gradients against finite differences, the agreement of the two devices, and the agreement of the measured variant with a density-matrix simulation. One training step of the coherent circuit with 16 patches and $L=4$ takes about 2.4\,s on one CPU core at batch size 128.
-
-The circuit settings (encoding scales, initialization width, $Z$ and $ZZ$ readout, patch order, optimizer and learning rate) were fixed in preliminary MNIST runs, mostly on 3 vs.\ 5, before the MNIST grid and the twelve further datasets were run, and were not changed afterwards.
-
-\paragraph{Use of AI tools.}
-Large language models, mostly Claude (Anthropic) and sometimes Kimi (Moonshot AI), were used to write and test code, run and summarize analyses, draft and revise text and review the manuscript. The author designed the study, directed every analysis, checked the code, the results and the text, and takes full responsibility for the content.
 
 
 \section*{Data availability}
@@ -395,7 +324,7 @@ MNIST, Fashion-MNIST, Kuzushiji-MNIST, MedMNIST v2 and the UCI datasets are publ
 The code (circuit, training, baselines, figures and tables) and all result files are in the GitHub repository \url{https://github.com/adaskin/serialized-qml}.
 
 \section*{Acknowledgements}
-The use of AI tools is described in Methods.
+Large language models, mostly Claude (Anthropic) and sometimes Kimi (Moonshot AI), were used to write and test code, run and summarize analyses, draft and revise text and review the manuscript. In the later versions OpenAi Astra used for review and these reviewes are applied by using Claude. The author designed the study, directed every analysis, checked the code and the results, finalized the manuscript text, and takes full responsibility for the content.
 
 \section*{Author contributions}
 A.D. conceived and designed the study, directed and checked the code and the analyses, and wrote the manuscript with the AI assistance described in Methods.
@@ -405,12 +334,11 @@ The author declares no competing interests.
 \section*{Funding}
 This work is not supported by any funding source.
 
-% \bibliographystyle{hunsrtnat}
-
-% \bibliography{main}
+\FloatBarrier 
 \printbibliography
 \clearpage
-\appendix
+\appendices
+\input{method} 
 \input{supplementary}
 
 \end{document}
