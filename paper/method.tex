@@ -68,12 +68,15 @@ Each comparison has its own purpose, and they differ in total parameter count, c
 \subsection{Further datasets}
 \label{sec:meth-datasets}
 
-\subsubsection{Datasets}
-Table~\ref{tab:datasets} lists the datasets with their sources, the tabular ones from the UCI Machine Learning Repository~\cite{uci}. Tabular sets use a fixed stratified test set (20\% of the data, at most 10\,000 examples, independent of the seed), a validation set of 10\% of the rest (at most 2\,000, monitoring only) and the remaining examples, at most 10\,000, for training; the seed changes the training and validation draw and the initial angles. Features are clipped to the 1st--99th percentile of the training split and scaled to $[0,1]$ with training-split statistics. The serialization order is the file order (Wall-Following: sensors in circular order; Covertype: 10 quantitative, 4 wilderness and 40 soil indicators) and was not tuned. Categorical codes of Credit Default are kept as numbers. Image sets are resized to $14\times14$ by area averaging; Fashion-MNIST and Kuzushiji-MNIST use 1\,000 training and 200 validation images per class, BloodMNIST a balanced draw of at most 1\,250 and 250 images per class from its official splits, converted to grayscale. Fashion-MNIST~\cite{xiao2017fashion}, Kuzushiji-MNIST~\cite{clanuwat2018kmnist} and the two MedMNIST sets~\cite{yang2023medmnist}, whose underlying data are described in~\cite{acevedo2020blood,kermany2018pneumonia}, are used in their standard form. 
+\subsubsection{Tabular datasets}
+The eight tabular sets are from the UCI Machine Learning Repository~\cite{uci} (Table~\ref{tab:datasets}, upper part). Each uses a fixed stratified test set (20\% of the data, at most 10\,000 examples, independent of the seed), a validation set of 10\% of the rest (at most 2\,000, monitoring only) and the remaining examples, at most 10\,000, for training; the seed changes the training and validation draw and the initial angles. Features are clipped to the 1st--99th percentile of the training split and scaled to $[0,1]$ with training-split statistics. The serialization order is the file order (Wall-Following: sensors in circular order; Covertype: 10 quantitative, 4 wilderness and 40 soil indicators) and was not tuned. Categorical codes of Credit Default are kept as numbers. The sets keep their natural class frequencies.
+
+\subsubsection{Image datasets}
+The four image sets (Table~\ref{tab:datasets}, lower part) are Fashion-MNIST~\cite{xiao2017fashion}, Kuzushiji-MNIST~\cite{clanuwat2018kmnist} and two sets of MedMNIST v2~\cite{yang2023medmnist}, BloodMNIST and PneumoniaMNIST, whose underlying data are described in~\cite{acevedo2020blood,kermany2018pneumonia}. All are resized to $14\times14$ by area averaging, which gives 49 patches. Fashion-MNIST and Kuzushiji-MNIST use 1\,000 training and 200 validation images per class from their training sets and their full test sets; BloodMNIST uses a balanced draw of at most 1\,250 training and 250 validation images per class from its official splits, converted to grayscale, and its official test set; PneumoniaMNIST keeps its official splits.
 
 \begin{table*}[tbhp]
   \centering
-  \caption{The twelve further datasets. $d$: features, $N$: patches of four features, $k$: classes. Tabular sets keep their natural class frequencies (majority class in the last column); the image sets are class balanced except PneumoniaMNIST, which keeps its official splits.}
+  \caption{The twelve further datasets. $d$: features, $N$: patches of four features, $k$: classes, majority: share of the largest class in the test set. The tabular sets keep their natural class frequencies in every split. Fashion-MNIST and Kuzushiji-MNIST are class balanced; BloodMNIST has class-balanced draws for training and validation, as far as its classes allow, and its official test set; PneumoniaMNIST keeps its official splits.}
   \label{tab:datasets}
   \footnotesize
   %\resizebox{\textwidth}{!}{%
@@ -81,6 +84,7 @@ Table~\ref{tab:datasets} lists the datasets with their sources, the tabular ones
     \toprule
     dataset & source & $d$ & $N$ & $k$ & train / val / test & majority \\
     \midrule
+    \multicolumn{7}{@{}l}{\textit{Tabular datasets}} \\
     Waveform & UCI 107~\cite{uci_waveform} (21 wave attributes) & 21 & 6 & 3 & 3\,601 / 400 / 999 & 33.9\% \\
     Wall-Following & UCI 194~\cite{freire2009wall}, 24 sensors & 24 & 6 & 4 & 3\,929 / 436 / 1\,091 & 40.4\% \\
     Covertype & UCI 31~\cite{uci_covertype,blackard1999covertype} & 54 & 14 & 7 & 10\,000 / 2\,000 / 9\,999 & 48.8\% \\
@@ -90,6 +94,7 @@ Table~\ref{tab:datasets} lists the datasets with their sources, the tabular ones
     Landsat & UCI 146~\cite{uci_landsat,king1995statlog} (train and test joined) & 36 & 9 & 6 & 4\,634 / 514 / 1\,287 & 23.9\% \\
     Dry Bean & UCI 602~\cite{koklu2020drybean} & 16 & 4 & 7 & 9\,801 / 1\,089 / 2\,721 & 26.1\% \\
     \midrule
+    \multicolumn{7}{@{}l}{\textit{Image datasets}} \\
     Fashion-MNIST & \cite{xiao2017fashion}, $14\times14$ & 196 & 49 & 10 & 10\,000 / 2\,000 / 10\,000 & 10\% \\
     BloodMNIST & MedMNIST v2~\cite{yang2023medmnist,acevedo2020blood}, grayscale, $14\times14$ & 196 & 49 & 8 & 8\,779 / 1\,527 / 3\,421 & 19.5\% \\
     PneumoniaMNIST & MedMNIST v2~\cite{yang2023medmnist,kermany2018pneumonia}, $14\times14$ & 196 & 49 & 2 & 4\,708 / 524 / 624 & 62.5\% \\
@@ -103,7 +108,7 @@ Table~\ref{tab:datasets} lists the datasets with their sources, the tabular ones
 The circuit uses the fixed configuration of the MNIST experiments (coherent memory, $L=4$, $Z$ and $ZZ$ readout, linear head); the only dataset-dependent setting is the initial encoding scale $\min(1,16/N)$. Measured memory was run on the eight tabular sets; on the 49-patch image sets it would take days per run. The classical baselines are logistic regression, the one-hidden-layer MLP and, for images, the small CNN, both sized to the parameter count of the circuit on the same dataset (the counts agree to within $1.1\%$ for the MLPs and $2.9\%$ for the CNNs, Table~\ref{tab:params}, so the comparison is approximately parameter-matched; equal parameter counts do not imply equal capacity). As an ensemble reference we add gradient boosting~\cite{friedman2001boosting} through scikit-learn's \texttt{HistGradientBoostingClassifier}~\cite{pedregosa2011sklearn} (300 boosting iterations without early stopping, learning rate 0.1, L2 regularization 1.0, not tuned; without the L2 term two of three Covertype seeds diverged, and the setting was fixed without looking at test accuracy). The amplitude-encoding baseline loads the whole example as the amplitude vector of 7 qubits (tabular vectors zero-padded to 128 values, images shrunk to $11\times11$), followed by $L=4$ or $8$ layers of the same block and the same readout ($39L+15k$ parameters, 186 to 702 across the reported configurations); the depth with the higher mean validation accuracy is reported in the comparisons.
 
 \subsubsection{Readout and head experiments}
-The three-basis readout (Table~\ref{tab:readout}) changes only the measured quantities of the coherent $L=4$ circuit. Its capacity control uses the $Z$ and $ZZ$ readout with $L=9$, which has about the parameter count of the 42-feature model on Letter. The MLPs and the MNIST CNN of Table~\ref{tab:readout} are re-sized to the parameter count of the 42-feature circuit, and the MLP compared with the deeper circuit in Table~\ref{tab:letter} to that of the circuit with $L=9$. In a single further experiment on Letter, the linear head was replaced by a one-hidden-layer MLP head with 64 units on the 14 features (3\,349 parameters in total), trained end to end together with the circuit and compared with a classical MLP of the same size (Table~\ref{tab:letter}).
+The three-basis readout (Table~\ref{tab:readout}) changes only the measured quantities of the coherent $L=4$ circuit. Its capacity control uses the $Z$ and $ZZ$ readout with $L=9$, which has about the parameter count of the 42-feature model on Letter. The MLPs of Table~\ref{tab:readout} are re-sized to the parameter count of the 42-feature circuit, and the MLP compared with the deeper circuit in Table~\ref{tab:letter} to that of the circuit with $L=9$. In a single further experiment on Letter, the linear head was replaced by a one-hidden-layer MLP head with 64 units on the 14 features (3\,349 parameters in total), trained end to end together with the circuit and compared with a classical MLP of the same size (Table~\ref{tab:letter}).
 
 \subsection{Controls and gradient statistics}
 \label{sec:meth-controls}
