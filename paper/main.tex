@@ -104,7 +104,7 @@ A sequence of site-dependent blocks that pass a register from one step to the ne
   \begin{subfigure}{\columnwidth}
     \centering
     \resizebox{1\textwidth}{!}{\input{figures/tikz_overview}}
-    \caption{Coherent memory. The same seven qubits are used for every patch. Each pixel $x_{i,k}$ of the $2\times2$ patch $\mathbf{x}_i$ is encoded on its own system qubit $s_k$ (blue) by the single-qubit map $E$ of Eq.~\eqref{eq:encoding}; $W_i$ (green, $L$ layers) has its own trainable parameters; $W_c$ (orange) is shared by all patches and couples the three ancilla qubits to the system qubits; all seven qubits keep their state from one patch to the next; the readout (purple) measures expectation values and applies a linear layer.}
+    \caption{Coherent memory. The same seven qubits are used for every patch. Each pixel $x_{i,k}$ of the $2\times2$ patch $\mathbf{x}_i$ is encoded on its own system qubit $s_k$ (blue) by the single-qubit map $E$ of Eq.~\eqref{eq:encoding}; $W_i$ (green, $L$ layers) has its own $39L$ trainable parameters; $W_c$ (orange) is shared by all patches and couples the three ancilla qubits to the system qubits; all seven qubits keep their state from one patch to the next; the readout (purple) measures expectation values and applies a linear layer.}
     \label{fig:circuit-coherent}
   \end{subfigure}
 

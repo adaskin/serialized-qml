@@ -86,11 +86,11 @@ def fig_capacity(q, best):
                 pts = [(params(q[(task, size, mem, L)]), stat(q[(task, size, mem, L)])) for L in (2, 4) if q.get((task, size, mem, L))]
                 ax.errorbar([p for p, _ in pts], [s[0] for _, s in pts], [s[1] for _, s in pts], color=color, marker=marker, lw=1.8,
                             ms=6.5, mfc=color if filled else "white", mec="white" if filled else color, mew=1.2, capsize=3, elinewidth=1,
-                            label=f"serialized, {mem} memory, ${size}\\times{size}$, $L=2,4$ (7 qubits)", zorder=3)
+                            label=f"serialized, {mem} memory, ${size}\\times{size}$", zorder=3)
         for n, color, marker in ((7, AQUA, "^"), (4, VIOLET, "v")):
             pts = [(params(q[(task, 14, f"amp{n}", L)]), stat(q[(task, 14, f"amp{n}", L)])) for L in (2, 4, 8) if q.get((task, 14, f"amp{n}", L))]
             ax.errorbar([p for p, _ in pts], [s[0] for _, s in pts], [s[1] for _, s in pts], color=color, marker=marker, lw=1.6, ls="--", ms=6.5,
-                        mec="white", capsize=3, elinewidth=1, label=f"amplitude encoding, {n} qubits, $L=2,4,8$")
+                        mec="white", capsize=3, elinewidth=1, label=f"amplitude encoding, {n} qubits")
         ax.set_xscale("log")
         ax.set_xticks([100, 1000, 10000], ["100", "1000", "10000"])
         ax.minorticks_off()
@@ -100,7 +100,10 @@ def fig_capacity(q, best):
         ax.set_xlabel("trainable parameters")
     for ax in axs[::2]:
         ax.set_ylabel("test accuracy (%)")
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.11), fontsize=7.5)
+    handles, labels = axs[0].get_legend_handles_labels()
+    order = [0, 1, 4, 2, 3, 5]    # two columns: coherent memory and 7-qubit amplitude, measured memory and 4-qubit amplitude
+    fig.legend([handles[i] for i in order], [labels[i] for i in order], loc="lower center", ncol=2, frameon=False,
+               bbox_to_anchor=(0.5, -0.155), fontsize=9.5)
     fig.tight_layout()
     fig.subplots_adjust(hspace=0.35)
     fig.savefig(FIG / "fig_capacity.pdf", bbox_inches="tight")
@@ -125,7 +128,8 @@ def fig_classical(q, best):
         style(ax)
     for ax in axs[::2]:
         ax.set_ylabel("test accuracy (%)")
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.13))
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.13), fontsize=10,
+               columnspacing=1.0, handletextpad=0.4)
     fig.tight_layout()
     fig.savefig(FIG / "fig_classical.pdf", bbox_inches="tight")
 
@@ -324,7 +328,8 @@ def fig_bench(b):
     fig.supxlabel("test accuracy minus that of the MLP sized to the serialized circuit (points)", fontsize=9, y=0.02)
     handles = [h for a in (ax, bx) for h in a.get_legend_handles_labels()[0]]
     labels = [l for a in (ax, bx) for l in a.get_legend_handles_labels()[1]]
-    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, -0.13), ncol=2, frameon=False, fontsize=8)
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.48, -0.13), ncol=2, frameon=False, fontsize=9.5,
+               columnspacing=1.0, handletextpad=0.5)
     fig.savefig(FIG / "fig_bench.pdf", bbox_inches="tight")
 
 
@@ -475,7 +480,7 @@ def fig_gradients(q):
         ax.grid(axis="y", which="major", color="#e4e3df", lw=0.8)
         ax.title.set_ha("left")
         ax.title.set_x(0.0)
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.1), fontsize=8)
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.2), fontsize=10.5)
     fig.tight_layout()
     fig.savefig(FIG / "fig_gradients.pdf", bbox_inches="tight")
 
@@ -578,7 +583,10 @@ def fig_gradvar():
         ax.title.set_ha("left")
         ax.title.set_x(0.0)
     axs[0].set_ylabel("Var of $\\partial C/\\partial\\theta$ (first patch)")
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.2), fontsize=8)
+    handles, labels = axs[0].get_legend_handles_labels()
+    order = [0, 1, 4, 2, 3]    # two columns: near-identity start and the 2^-n line, then uniform angles
+    fig.legend([handles[i] for i in order], [labels[i] for i in order], loc="lower center", ncol=2, frameon=False,
+               bbox_to_anchor=(0.5, -0.32), fontsize=9.5)
     fig.tight_layout()
     fig.savefig(FIG / "fig_gradvar.pdf", bbox_inches="tight")
 
