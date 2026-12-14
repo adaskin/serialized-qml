@@ -1,8 +1,8 @@
-"""Figures and tables of the paper's method section, rebuilt from data/results (no torch needed):
+"""Figures and tables of the paper (main text and appendices), rebuilt from data/results (no torch needed):
 
     python scripts/paper_figures.py      ->  paper/figures/fig_capacity.pdf, fig_classical.pdf, fig_gradients.pdf, fig_bench.pdf,
                                              fig_gradvar.pdf, and every table in paper/tables (mnist_results, mnist_amplitude,
-                                             bench_results, bench_balanced, readout_results, letter_variants, review_controls,
+                                             bench_tabular, bench_images, readout_results, letter_variants, review_controls,
                                              struct_baselines, paired_tests, param_counts)
 
 Re-run it when the grid has finished; the .tex files only \\input / \\includegraphics these outputs, so no number is typed by hand.
@@ -86,11 +86,11 @@ def fig_capacity(q, best):
                 pts = [(params(q[(task, size, mem, L)]), stat(q[(task, size, mem, L)])) for L in (2, 4) if q.get((task, size, mem, L))]
                 ax.errorbar([p for p, _ in pts], [s[0] for _, s in pts], [s[1] for _, s in pts], color=color, marker=marker, lw=1.8,
                             ms=6.5, mfc=color if filled else "white", mec="white" if filled else color, mew=1.2, capsize=3, elinewidth=1,
-                            label=f"serialized, {mem} memory, ${size}\\times{size}$, $L=2,4$ (7 qubits)", zorder=3)
+                            label=f"serialized, {mem} memory, ${size}\\times{size}$", zorder=3)
         for n, color, marker in ((7, AQUA, "^"), (4, VIOLET, "v")):
             pts = [(params(q[(task, 14, f"amp{n}", L)]), stat(q[(task, 14, f"amp{n}", L)])) for L in (2, 4, 8) if q.get((task, 14, f"amp{n}", L))]
             ax.errorbar([p for p, _ in pts], [s[0] for _, s in pts], [s[1] for _, s in pts], color=color, marker=marker, lw=1.6, ls="--", ms=6.5,
-                        mec="white", capsize=3, elinewidth=1, label=f"amplitude encoding, {n} qubits, $L=2,4,8$")
+                        mec="white", capsize=3, elinewidth=1, label=f"amplitude encoding, {n} qubits")
         ax.set_xscale("log")
         ax.set_xticks([100, 1000, 10000], ["100", "1000", "10000"])
         ax.minorticks_off()
@@ -100,7 +100,10 @@ def fig_capacity(q, best):
         ax.set_xlabel("trainable parameters")
     for ax in axs[::2]:
         ax.set_ylabel("test accuracy (%)")
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.11), fontsize=7.5)
+    handles, labels = axs[0].get_legend_handles_labels()
+    order = [0, 1, 4, 2, 3, 5]    # two columns: coherent memory and 7-qubit amplitude, measured memory and 4-qubit amplitude
+    fig.legend([handles[i] for i in order], [labels[i] for i in order], loc="lower center", ncol=2, frameon=False,
+               bbox_to_anchor=(0.5, -0.155), fontsize=9.5)
     fig.tight_layout()
     fig.subplots_adjust(hspace=0.35)
     fig.savefig(FIG / "fig_capacity.pdf", bbox_inches="tight")
@@ -125,7 +128,8 @@ def fig_classical(q, best):
         style(ax)
     for ax in axs[::2]:
         ax.set_ylabel("test accuracy (%)")
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.13))
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.13), fontsize=10,
+               columnspacing=1.0, handletextpad=0.4)
     fig.tight_layout()
     fig.savefig(FIG / "fig_classical.pdf", bbox_inches="tight")
 
@@ -210,7 +214,7 @@ BENCH_K = {"waveform": 3, "wallrobot": 4, "covertype": 7, "letter": 26, "spambas
 
 def bench_collect():
     """b[(dataset, model)] -> runs (last epoch), model in circuit / measured / readout42 / control_L9 / circuit_mlphead / amp4 / amp8 /
-    logistic / mlp / cnn / hgb / mlp_mb / mlp_head (torch baselines: the learning rate with the best mean validation accuracy)"""
+    logistic / mlp / cnn / hgb / mlp_mb / mlp_head / mlp_L9 (torch baselines: the learning rate with the best mean validation accuracy)"""
     b = defaultdict(list)
     for r in load("bench/quantum"):
         x = r["run"]
@@ -235,40 +239,65 @@ def amp_by_val(b, d):
     return max((b[(d, "amp4")], b[(d, "amp8")]), key=lambda rs: st.mean(r["final"]["val_acc"] for r in rs))
 
 
-def bench_table(b, key="test_acc", name_out="bench_results"):
-    """table of the twelve datasets: test accuracy (key test_acc) or balanced accuracy (key test_bacc) at the last epoch, mean +- std over three seeds"""
-    cols = ("logistic", "mlp", "cnn", "hgb", "amp4", "amp8", "circuit", "measured")
-    def cell(rs, bold):
-        s = stat(rs, key)
-        if s is None:
-            return "--"
-        v = f"{s[0]:.1f}"
-        return (f"$\\mathbf{{{v}}}$" if bold else f"${v}$") + f"{{\\scriptsize$\\pm{s[1]:.1f}$}}"
-    out = ["% generated by scripts/paper_figures.py -- do not edit", "\\begin{tabular}{@{}lrrr" + "r" * len(cols) + "@{}}", "\\toprule",
-           " & & & & \\multicolumn{4}{c}{classical} & \\multicolumn{2}{c}{amplitude, 7 qubits} & \\multicolumn{2}{c@{}}{serialized, 7 qubits} \\\\",
-           "\\cmidrule(lr){5-8}\\cmidrule(lr){9-10}\\cmidrule(l){11-12}",
-           "dataset & $k$ & $N$ & params & logistic & MLP & CNN & grad.\\ boost. & $L{=}4$ & $L{=}8$ & "
-           "\\multicolumn{1}{c}{coherent} & \\multicolumn{1}{c@{}}{measured} \\\\",
-           "\\midrule"]
-    for i, (d, name) in enumerate(BENCH):
-        if i == 8:
-            out.append("\\midrule")
-        means = {c: stat(b.get((d, c), []), key)[0] for c in cols if b.get((d, c))}
-        top = max(means.values())
-        rs = b[(d, "circuit")]
-        n_patch = {"waveform": 6, "wallrobot": 6, "covertype": 14, "letter": 4, "spambase": 15, "creditdefault": 6, "landsat": 9,
-                   "drybean": 4}.get(d, 49)
-        out.append(f"{name} & {BENCH_K[d]} & {n_patch} & {params(rs)} & " +
-                   " & ".join(cell(b.get((d, c), []), bold_if(means.get(c), top)) for c in cols) + " \\\\")
-    out += ["\\bottomrule", "\\end{tabular}"]
-    (TAB / f"{name_out}.tex").write_text("\n".join(out) + "\n")
+BENCH_TAB, BENCH_IMG = BENCH[:8], BENCH[8:]       # eight tabular sets, four image sets (14x14, 49 patches)
+BENCH_N = {"waveform": 6, "wallrobot": 6, "covertype": 14, "letter": 4, "spambase": 15, "creditdefault": 6, "landsat": 9, "drybean": 4}
+
+
+def group_row(text, ncols):
+    """an italic row that names the group of the rows below it (tabular datasets, image datasets, ...)"""
+    return f"\\multicolumn{{{ncols}}}{{@{{}}l}}{{\\textit{{{text}}}}} \\\\"
+
+
+def bench_tables(b):
+    """one table per group of the twelve datasets, tables/bench_tabular.tex (eight tabular sets) and tables/bench_images.tex (four image
+    sets), each with a block of test accuracy and a block of balanced accuracy (the mean of the per-class recalls) at the last epoch,
+    mean +- std over three seeds; each table has only the models run on its group (measured memory: tabular sets, CNN: image sets)"""
+    groups = (("bench_tabular", BENCH_TAB, ("logistic", "mlp", "hgb"), ("circuit", "measured")),
+              ("bench_images", BENCH_IMG, ("logistic", "mlp", "cnn", "hgb"), ("circuit",)))
+    head = {"logistic": "logistic", "mlp": "MLP", "cnn": "CNN", "hgb": "grad.\\ boost."}
+    for name_out, sets, classical, serial in groups:
+        cols = classical + ("amp4", "amp8") + serial
+        ncols = 4 + len(cols)
+        a, s = 5 + len(classical), 7 + len(classical)            # first column of the amplitude and of the serialized block
+        serial_head = ["\\multicolumn{1}{c" + ("@{}" if i == len(serial) - 1 else "") + "}{" + ("coherent" if c == "circuit" else c) + "}"
+                       for i, c in enumerate(serial)]
+        def cell(rs, key, bold):
+            m, sd = stat(rs, key)[:2]
+            v = f"{m:.1f}"
+            return (f"$\\mathbf{{{v}}}$" if bold else f"${v}$") + f"{{\\scriptsize$\\pm{sd:.1f}$}}"
+        out = ["% generated by scripts/paper_figures.py -- do not edit", "\\begin{tabular}{@{}l" + "r" * (ncols - 1) + "@{}}", "\\toprule",
+               f" & & & & \\multicolumn{{{len(classical)}}}{{c}}{{classical}} & \\multicolumn{{2}}{{c}}{{amplitude, 7 qubits}} & "
+               f"\\multicolumn{{{len(serial)}}}{{c@{{}}}}{{serialized, 7 qubits}} \\\\",
+               f"\\cmidrule(lr){{5-{a - 1}}}\\cmidrule(lr){{{a}-{a + 1}}}\\cmidrule(l){{{s}-{ncols}}}",
+               "dataset & $k$ & $N$ & params & " + " & ".join(head[c] for c in classical) + " & $L{=}4$ & $L{=}8$ & " +
+               " & ".join(serial_head) + " \\\\"]
+        for key, title in (("test_acc", "Test accuracy"), ("test_bacc", "Balanced accuracy")):
+            out += ["\\midrule", group_row(title, ncols)]
+            for d, name in sets:
+                means = {c: stat(b[(d, c)], key)[0] for c in cols}
+                top = max(means.values())
+                out.append(f"{name} & {BENCH_K[d]} & {BENCH_N.get(d, 49)} & {params(b[(d, 'circuit')])} & " +
+                           " & ".join(cell(b[(d, c)], key, bold_if(means[c], top)) for c in cols) + " \\\\")
+        out += ["\\bottomrule", "\\end{tabular}"]
+        (TAB / f"{name_out}.tex").write_text("\n".join(out) + "\n")
 
 
 def fig_bench(b):
     """difference in test accuracy to the classical MLP sized to the coherent circuit, per dataset; a: single models, b: the boosted-tree
-    ensemble. The three-basis readout is left out: its larger head has more parameters than this MLP (it is in Tables 1 and 2)."""
-    rows = sorted(BENCH, key=lambda dn: stat(b[(dn[0], "circuit")])[0] - stat(b[(dn[0], "mlp")])[0])
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.0, 5.0), sharey=True, gridspec_kw={"width_ratios": (2.6, 1), "wspace": 0.08})
+    ensemble. The three-basis readout is left out: its larger head has more parameters than this MLP (it is in Tables 1 and 2).
+    Tabular sets (upper part) and image sets (lower part) are each ordered by the difference between the circuit and the MLP, under a
+    bold group label."""
+    gap = lambda dn: stat(b[(dn[0], "circuit")])[0] - stat(b[(dn[0], "mlp")])[0]
+    rows, ticks, labels, heads = [], [], [], []          # from the bottom: image sets, their label, tabular sets, their label
+    for title, sets in (("Image datasets", BENCH_IMG), ("Tabular datasets", BENCH_TAB)):
+        for dn in sorted(sets, key=gap):
+            ticks.append(len(rows) + len(heads))
+            labels.append(dn[1])
+            rows.append((dn[0], ticks[-1]))
+        heads.append(len(rows) + len(heads))
+        ticks.append(heads[-1])
+        labels.append(title)
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.0, 5.6), sharey=True, gridspec_kw={"width_ratios": (2.6, 1), "wspace": 0.08})
     single = (("serialized, coherent memory", BLUE, "o", 60, lambda d: b.get((d, "circuit"))),
               ("serialized, measured memory", ORANGE, "s", 52, lambda d: b.get((d, "measured"))),
               ("amplitude encoding, 7 qubits ($L=4$ or 8, by validation)", AQUA, "^", 60, lambda d: amp_by_val(b, d)))
@@ -276,13 +305,14 @@ def fig_bench(b):
     for a, series, title in ((ax, single, "a  single models"), (bx, ensemble, "b  ensemble, for reference")):
         a.axvspan(-2.5, 2.5, color="#eeede9", zorder=0)
         a.axvline(0, color=GREY, lw=0.8, zorder=1)
+        a.axhline(heads[0] + 0.5, color="#b9b8b3", lw=0.8, zorder=1)    # between the two groups
         for j, (label, color, marker, size, get) in enumerate(series):
             xs, ys = [], []
-            for i, (d, _) in enumerate(rows):
+            for d, y in rows:
                 rs = get(d)
                 if rs:
                     xs.append(stat(rs)[0] - stat(b[(d, "mlp")])[0])
-                    ys.append(i + (j - (len(series) - 1) / 2) * 0.19)
+                    ys.append(y + (j - (len(series) - 1) / 2) * 0.19)
             a.scatter(xs, ys, color=color, marker=marker, s=size, label=label, zorder=3, edgecolors="white", linewidths=0.7)
         for side in ("top", "right"):
             a.spines[side].set_visible(False)
@@ -290,12 +320,16 @@ def fig_bench(b):
         a.set_axisbelow(True)
         a.tick_params(length=0)
         a.set_title(title, loc="left", fontsize=9, fontweight="bold")
-    ax.set_yticks(range(len(rows)), [n for _, n in rows])
-    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.set_yticks(ticks, labels)
+    for t, lab in zip(ticks, ax.get_yticklabels()):
+        if t in heads:
+            lab.set_fontweight("bold")
+    ax.set_ylim(-0.6, ticks[-1] + 0.6)
     fig.supxlabel("test accuracy minus that of the MLP sized to the serialized circuit (points)", fontsize=9, y=0.02)
     handles = [h for a in (ax, bx) for h in a.get_legend_handles_labels()[0]]
     labels = [l for a in (ax, bx) for l in a.get_legend_handles_labels()[1]]
-    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, -0.13), ncol=2, frameon=False, fontsize=8)
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.48, -0.13), ncol=2, frameon=False, fontsize=9.5,
+               columnspacing=1.0, handletextpad=0.5)
     fig.savefig(FIG / "fig_bench.pdf", bbox_inches="tight")
 
 
@@ -336,8 +370,10 @@ def param_table(q, best, b):
                     if p and c:
                         worst[("MNIST", m)] = max(worst[("MNIST", m)], abs(dev(p, c)))
             out.append(f"{TITLE[t]} & ${s}{{\\times}}{s}$ & " + " & ".join(cells) + " \\\\")
-    out += ["\\midrule", "dataset & & circuit & MLP & CNN & & & \\\\", "\\midrule"]
+    out += ["\\midrule", "dataset & & circuit & MLP & CNN & & & \\\\"]
     for d, name in BENCH:
+        if d in (BENCH_TAB[0][0], BENCH_IMG[0][0]):
+            out += ["\\midrule", group_row("Tabular datasets" if d == BENCH_TAB[0][0] else "Image datasets", 8)]
         c = params(b.get((d, "circuit")))
         cells = [str(c)]
         for m in ("mlp", "cnn"):
@@ -386,7 +422,7 @@ def letter_table(b):
     """main-text table: Letter, where added parameters go (circuit depth, readout width, non-linear head), each against a
     one-hidden-layer MLP of the same size. change: test accuracy minus that of the original circuit (first row), from unrounded means."""
     rows = [("14 ($Z$, $ZZ$)", "linear", 4, b[("letter", "circuit")], b[("letter", "mlp")]),
-            ("14 ($Z$, $ZZ$)", "linear", 9, b[("letter", "control_L9")], []),
+            ("14 ($Z$, $ZZ$)", "linear", 9, b[("letter", "control_L9")], b.get(("letter", "mlp_L9"), [])),
             ("42 ($Z$, $ZZ$, $X$, $XX$, $Y$, $YY$)", "linear", 4, b[("letter", "readout42")], b[("letter", "mlp_mb")]),
             ("14 ($Z$, $ZZ$)", "MLP, 64 units", 4, b[("letter", "circuit_mlphead")], b[("letter", "mlp_head")])]
     ref = stat(b[("letter", "circuit")])[0]
@@ -444,7 +480,7 @@ def fig_gradients(q):
         ax.grid(axis="y", which="major", color="#e4e3df", lw=0.8)
         ax.title.set_ha("left")
         ax.title.set_x(0.0)
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.1), fontsize=8)
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.2), fontsize=10.5)
     fig.tight_layout()
     fig.savefig(FIG / "fig_gradients.pdf", bbox_inches="tight")
 
@@ -502,14 +538,17 @@ def review_table(r):
 
 def struct_table(r, b):
     """Classical models with the structure of the circuit (patch by patch, position-specific parameters) on every dataset."""
-    rows = [(d, n) for d, n in BENCH] + [("mnist8_3v5", "MNIST $8\\times8$, 3 vs.\\ 5"), ("mnist8_10class", "MNIST $8\\times8$, 10 classes")]
+    rows = [(d, n) for d, n in BENCH] + [("mnist8_3v5", "$8\\times8$, 3 vs.\\ 5"), ("mnist8_10class", "$8\\times8$, 10 classes")]
+    groups = {BENCH_TAB[0][0]: "Tabular datasets", BENCH_IMG[0][0]: "Image datasets", "mnist8_3v5": "MNIST"}
     cols = ("ref", "measured", "mlp", "seqrnn", "mps", "hmm")
     out = ["% generated by scripts/paper_figures.py -- do not edit", "\\begin{tabular}{@{}l" + "r" * len(cols) + "@{}}", "\\toprule",
            " & \\multicolumn{2}{c}{serialized circuit} & \\multicolumn{4}{c@{}}{classical} \\\\",
            "\\cmidrule(lr){2-3}\\cmidrule(l){4-7}",
-           "dataset & coherent & measured & MLP & seq.\\ RNN & MPS & 8-state HMM \\\\", "\\midrule"]
+           "dataset & coherent & measured & MLP & seq.\\ RNN & MPS & 8-state HMM \\\\"]
     q, best = collect()
     for d, name in rows:
+        if d in groups:
+            out += ["\\midrule", group_row(groups[d], 1 + len(cols))]
         rs = {"ref": r.get((d, "ref")) or b.get((d, "circuit")),
               "measured": (r.get((d, "measured")) or b.get((d, "measured"))) if not d.startswith("mnist8") else q[(d.split("_")[1], 8, "measured", 4)],
               "mlp": b.get((d, "mlp")) if not d.startswith("mnist8") else best[(d.split("_")[1], 8, "mlp", 4)],
@@ -544,7 +583,10 @@ def fig_gradvar():
         ax.title.set_ha("left")
         ax.title.set_x(0.0)
     axs[0].set_ylabel("Var of $\\partial C/\\partial\\theta$ (first patch)")
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.2), fontsize=8)
+    handles, labels = axs[0].get_legend_handles_labels()
+    order = [0, 1, 4, 2, 3]    # two columns: near-identity start and the 2^-n line, then uniform angles
+    fig.legend([handles[i] for i in order], [labels[i] for i in order], loc="lower center", ncol=2, frameon=False,
+               bbox_to_anchor=(0.5, -0.32), fontsize=9.5)
     fig.tight_layout()
     fig.savefig(FIG / "fig_gradvar.pdf", bbox_inches="tight")
 
@@ -604,8 +646,7 @@ def main():
     table(q, best)
     amp_table(q)
     b = bench_collect()
-    bench_table(b)
-    bench_table(b, "test_bacc", "bench_balanced")
+    bench_tables(b)
     fig_bench(b)
     bench_summary(b)
     param_table(q, best, b)

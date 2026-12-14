@@ -134,6 +134,11 @@ def test_multibasis_runs_and_resized_baselines():
     assert {r.dataset for r in bench.run_set("multibasis")} == {"covertype", "landsat", "drybean"}
     r = bench_classical.BCRun("letter", "mlp_mb", 0.01, 42)
     assert r.target == bench_classical.quantum_params(4, 4, 26, feats=42) == 1817
+    r = bench_classical.BCRun("letter", "mlp_L9", 0.01, 42)                      # the MLP of the L = 9 depth control
+    assert r.target == bench_classical.quantum_params(4, 9, 26) == 1869
+    assert sum(p.numel() for p in bench_classical.make_model(r).parameters()) == 1875
+    mb = {x.dataset for x in bench_classical.grid() if x.model == "mlp_mb"}
+    assert mb == {"letter", "covertype", "landsat", "drybean", "wallrobot", "waveform"}
 
 
 # ----------------------------------------------------------------------------- review controls (Tier 1)

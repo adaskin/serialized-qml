@@ -5,6 +5,7 @@
 \cmidrule(lr){2-3}\cmidrule(l){4-7}
 dataset & coherent & measured & MLP & seq.\ RNN & MPS & 8-state HMM \\
 \midrule
+\multicolumn{7}{@{}l}{\textit{Tabular datasets}} \\
 Waveform & $85.0$ & $82.7$ & $87.1$ & $87.4$ & $\mathbf{87.5}$ & $84.9$ \\
 Wall-Following & $90.1$ & $87.0$ & $91.9$ & $93.1$ & $\mathbf{95.2}$ & $85.7$ \\
 Covertype & $73.8$ & $71.7$ & $\mathbf{75.8}$ & $75.3$ & $75.2$ & $71.3$ \\
@@ -13,11 +14,15 @@ Spambase & $91.7$ & $93.5$ & $93.4$ & $93.2$ & $\mathbf{93.8}$ & $92.5$ \\
 Credit Default & $81.9$ & $\mathbf{82.4}$ & $81.7$ & $82.2$ & $82.0$ & $81.9$ \\
 Landsat & $89.3$ & $86.8$ & $89.2$ & $\mathbf{89.7}$ & $89.6$ & $83.7$ \\
 Dry Bean & $\mathbf{92.9}$ & $92.8$ & $92.3$ & $92.8$ & $\mathbf{92.9}$ & $91.9$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Image datasets}} \\
 Fashion-MNIST & $82.7$ & -- & $\mathbf{85.2}$ & $77.1$ & $82.2$ & $53.0$ \\
 BloodMNIST & $\mathbf{73.8}$ & -- & $70.3$ & $64.7$ & $71.9$ & $44.9$ \\
 PneumoniaMNIST & $\mathbf{87.7}$ & -- & $84.1$ & $87.6$ & $87.5$ & $82.9$ \\
 Kuzushiji-MNIST & $70.4$ & -- & $\mathbf{78.7}$ & $61.8$ & $62.1$ & $31.0$ \\
-MNIST $8\times8$, 3 vs.\ 5 & $97.2$ & $96.9$ & $97.7$ & $\mathbf{98.1}$ & $97.4$ & $65.0$ \\
-MNIST $8\times8$, 10 classes & $91.1$ & $81.2$ & $\mathbf{94.7}$ & $92.7$ & $92.1$ & $68.2$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{MNIST}} \\
+$8\times8$, 3 vs.\ 5 & $97.2$ & $96.9$ & $97.7$ & $\mathbf{98.1}$ & $97.4$ & $65.0$ \\
+$8\times8$, 10 classes & $91.1$ & $81.2$ & $\mathbf{94.7}$ & $92.7$ & $92.1$ & $68.2$ \\
 \bottomrule
 \end{tabular}

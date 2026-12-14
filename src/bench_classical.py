@@ -7,8 +7,10 @@ Models (torch, same recipe as src/classical.py: 100 epochs, Adam + cosine to 5%,
 0.001 / 0.003 / 0.01 is picked per model by mean validation accuracy in src/bench_report.py, never by test accuracy):
   logistic   one linear layer on the features / pixels
   mlp        one hidden layer sized to the parameter count of the circuit with L = 4 on the same dataset
-  mlp_mb     Letter, Covertype, Landsat, Dry Bean: the MLP sized to the circuit with the multi-basis readout (42 features)
+  mlp_mb     Letter, Covertype, Landsat, Dry Bean, and the readout checks Wall-Following and Waveform: the MLP sized to the
+             circuit with the multi-basis readout (42 features)
   mlp_head   Letter only: the same MLP sized to the circuit with the MLP head (control of the head experiment)
+  mlp_L9     Letter only: the same MLP sized to the circuit with L = 9 (the depth control of the readout experiment)
   cnn        images only, the small CNN of src/classical.py sized the same way
 Strong baseline (scikit-learn, not tuned): HistGradientBoostingClassifier (300 iterations, lr 0.1, l2 1.0; without the l2 term seeds 42 and 44 of Covertype diverged to ~60%) on the raw features / pixels.
 Also stored: the majority-class accuracy of the test set (chance level for the imbalanced sets). Balanced accuracy = mean per-class recall.
@@ -37,6 +39,7 @@ RESULTS = Path("data/results/bench/classical")
 LRS = (0.001, 0.003, 0.01)
 SEEDS = (42, 43, 44)
 MULTIBASIS_SETS = ("letter", "covertype", "landsat", "drybean")   # the multi-basis group (more than 4 classes, cheap)
+READOUT_CHECKS = ("wallrobot", "waveform")                       # few-class checks of the multi-basis readout
 LAYERS = 4                                                   # the circuit the MLP / CNN are sized against
 
 
@@ -67,7 +70,8 @@ class BCRun:
     @property
     def target(self):
         feats = 42 if self.model.endswith("_mb") else None              # *_mb: sized to the circuit with the multi-basis readout
-        return quantum_params(self.spec.steps, LAYERS, self.spec.n_classes, linear=self.model != "mlp_head", feats=feats)
+        layers = 9 if self.model == "mlp_L9" else LAYERS                 # mlp_L9: sized to the deeper circuit (Letter control)
+        return quantum_params(self.spec.steps, layers, self.spec.n_classes, linear=self.model != "mlp_head", feats=feats)
 
     @property
     def name(self):
@@ -79,7 +83,7 @@ def make_model(run):
     d = spec.n_features if spec.kind == "tabular" else spec.n_features ** 2
     if run.model == "logistic":
         return nn.Sequential(nn.Flatten(), nn.Linear(d, k))
-    if run.model in ("mlp", "mlp_head", "mlp_mb"):                           # mlp_head: sized to the circuit with the MLP head (Letter control)
+    if run.model in ("mlp", "mlp_head", "mlp_mb", "mlp_L9"):                           # mlp_head: sized to the circuit with the MLP head (Letter control)
         h = max(1, round((run.target - k) / (d + 1 + k)))
         return nn.Sequential(nn.Flatten(), nn.Linear(d, h), nn.ReLU(), nn.Linear(h, k))
     count = lambda c: 18 * c * c + 12 * c + 2 * c * k + k
@@ -170,10 +174,10 @@ def grid():
     for d, spec in datasets.SPECS.items():
         for seed in SEEDS:
             runs.append(BCRun(d, "hgb", 0.0, seed))
-            if d in MULTIBASIS_SETS:                             # re-sized to the multi-basis circuit (42 readout features)
+            if d in MULTIBASIS_SETS + READOUT_CHECKS:            # re-sized to the multi-basis circuit (42 readout features)
                 runs += [BCRun(d, m, lr, seed) for m in ("mlp_mb",) + (("cnn_mb",) if spec.kind == "image" else ()) for lr in LRS]
             if d == "letter":                                    # control of the head experiment: same parameter count as circuit + MLP head
-                runs += [BCRun(d, "mlp_head", lr, seed) for lr in LRS]
+                runs += [BCRun(d, m, lr, seed) for m in ("mlp_head", "mlp_L9") for lr in LRS]   # and the L = 9 depth control
             for m in ("logistic", "mlp") + (("cnn",) if spec.kind == "image" else ()):
                 runs += [BCRun(d, m, lr, seed) for lr in LRS]
     return runs
