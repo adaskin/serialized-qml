@@ -210,7 +210,7 @@ BENCH_K = {"waveform": 3, "wallrobot": 4, "covertype": 7, "letter": 26, "spambas
 
 def bench_collect():
     """b[(dataset, model)] -> runs (last epoch), model in circuit / measured / readout42 / control_L9 / circuit_mlphead / amp4 / amp8 /
-    logistic / mlp / cnn / hgb / mlp_mb / mlp_head (torch baselines: the learning rate with the best mean validation accuracy)"""
+    logistic / mlp / cnn / hgb / mlp_mb / mlp_head / mlp_L9 (torch baselines: the learning rate with the best mean validation accuracy)"""
     b = defaultdict(list)
     for r in load("bench/quantum"):
         x = r["run"]
@@ -386,7 +386,7 @@ def letter_table(b):
     """main-text table: Letter, where added parameters go (circuit depth, readout width, non-linear head), each against a
     one-hidden-layer MLP of the same size. change: test accuracy minus that of the original circuit (first row), from unrounded means."""
     rows = [("14 ($Z$, $ZZ$)", "linear", 4, b[("letter", "circuit")], b[("letter", "mlp")]),
-            ("14 ($Z$, $ZZ$)", "linear", 9, b[("letter", "control_L9")], []),
+            ("14 ($Z$, $ZZ$)", "linear", 9, b[("letter", "control_L9")], b.get(("letter", "mlp_L9"), [])),
             ("42 ($Z$, $ZZ$, $X$, $XX$, $Y$, $YY$)", "linear", 4, b[("letter", "readout42")], b[("letter", "mlp_mb")]),
             ("14 ($Z$, $ZZ$)", "MLP, 64 units", 4, b[("letter", "circuit_mlphead")], b[("letter", "mlp_head")])]
     ref = stat(b[("letter", "circuit")])[0]
