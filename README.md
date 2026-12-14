@@ -111,7 +111,7 @@ src/grad_variance.py  gradient variance over random initializations
 scripts/            draw_circuit.py (figures of the circuit), expressivity.py (Jacobian rank), paper_figures.py (figures and tables of the paper)
 tests/              circuit checks (gradients, density-matrix equivalence of the measured memory), pipeline checks
 data/results/       one JSON per run (quantum/, classical/, amplitude/, bench/, multibasis/, review/); what each folder holds: data/results/README.md; data/raw has the downloads (not committed)
-paper/              the manuscript (main.tex with supplementary.tex)
+paper/              the manuscript (main.tex; appendices in method.tex and supplementary.tex)
 ```
 
 ## Citation
